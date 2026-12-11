@@ -1,32 +1,32 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  build: {
-    rolldownOptions: {
-      output: {
-        codeSplitting: {
-          groups: [
-            {
-              name: 'three-vendor',
-              test: /node_modules[\\/]three[\\/]/,
-              maxSize: 400 * 1024,
-            },
-            {
-              name: 'react-vendor',
-              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
-              priority: 2,
-            },
-          ],
+export default defineConfig(({ mode }) => {
+  const rootEnv = loadEnv(mode, process.cwd(), '')
+  const apiPort = process.env.PORT || rootEnv.PORT || '3001'
+
+  return {
+    plugins:[react()],
+    envDir:'./client',
+    build:{
+      rolldownOptions:{
+        output:{
+          codeSplitting:{
+            groups:[
+              {
+                name:'react-vendor',
+                test:/node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                priority:2,
+              },
+            ],
+          },
         },
       },
     },
-  },
-  server: {
-    proxy: {
-      '/api': 'http://localhost:3001',
+    server:{
+      proxy:{
+        '/api':`http://localhost:${apiPort}`,
+      },
     },
-  },
+  }
 })

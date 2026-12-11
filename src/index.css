@@ -1,29 +1,17 @@
-@font-face {
-  font-family:'Dharma Gothic';
-  src:url('/assets/fonts/DharmaGothic-Regular.woff2') format('woff2'),
-      url('/assets/fonts/DharmaGothic-Regular.woff') format('woff');
-  font-style:normal;font-weight:400;font-display:swap;
-}
-@font-face {
-  font-family:'Dharma Gothic';
-  src:url('/assets/fonts/DharmaGothic-Bold.woff2') format('woff2'),
-      url('/assets/fonts/DharmaGothic-Bold.woff') format('woff');
-  font-style:normal;font-weight:700 900;font-display:swap;
-}
 :root{
   --void:#070A12;
   --gunmetal:#0E1424;
-  --teal:#0E1424;
+  --teal:#1B2A4A;
   --cyan:#5CE1FF;
   --orange:#D7263D;
   --gold:#F2B632;
   --copper:#8A94A6;
   --parchment:#FFFFFF;
   --white:#FFFFFF;
-  --font-main:'Dharma Gothic','Bebas Neue','Oswald',Impact,sans-serif;
+  --font-main:'Bebas Neue','Dharma Gothic','Oswald',Impact,sans-serif;
   --display:var(--font-main);
   --serif:var(--font-main);
-  --body:var(--font-main);
+  --body:'Montserrat','Dharma Gothic',sans-serif;
   color:var(--white);
   background:var(--void);
   font-family:var(--body);

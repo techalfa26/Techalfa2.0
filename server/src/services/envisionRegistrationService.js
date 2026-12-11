@@ -54,12 +54,26 @@ export async function findPublicRegistration(registrationId) {
   return registration ? publicSummary(registration) : null
 }
 
-export async function listRegistrations({ page, limit }) {
+export async function listRegistrations({ page, limit, search = '', status = '' }) {
+  const filters = {}
+  if (status) filters.paymentStatus = status
+  if (search) {
+    const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const expression = new RegExp(escaped, 'i')
+    filters.$or = [
+      { registrationId:expression },
+      { teamName:expression },
+      { 'leader.name':expression },
+      { 'leader.email':expression },
+      { 'leader.college':expression },
+      { transactionId:expression },
+    ]
+  }
   const [registrations, total] = await Promise.all([
-    EnvisionRegistration.find().sort({ createdAt:-1 }).skip((page - 1) * limit).limit(limit)
+    EnvisionRegistration.find(filters).sort({ createdAt:-1 }).skip((page - 1) * limit).limit(limit)
       .select('+transactionId')
       .lean(),
-    EnvisionRegistration.countDocuments(),
+    EnvisionRegistration.countDocuments(filters),
   ])
   return { registrations, total, page, limit }
 }

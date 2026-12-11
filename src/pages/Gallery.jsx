@@ -1,17 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { galleryImages } from '../data/gallery'
+import { galleryImages, galleryPageCopy } from '../data/gallery'
 
 export default function Gallery(){
-  const [active,setActive]=useState(0)
   const [lightbox,setLightbox]=useState(null)
-  const stage=useRef()
+  const [visibleCount,setVisibleCount]=useState(galleryPageCopy.pageSize)
+  const touchStartX=useRef(null)
+  const visibleImages=galleryImages.slice(0,visibleCount)
   useEffect(()=>{
-    const el=stage.current
-    const wheel=e=>{if(e.deltaY>0)setActive(v=>Math.min(galleryImages.length-1,v+1));else setActive(v=>Math.max(0,v-1))}
-    el?.addEventListener('wheel',wheel,{passive:true});return()=>el?.removeEventListener('wheel',wheel)
-  },[])
-  return <section ref={stage} className="gallery-page page-shell"><div className="gallery-copy"><span className="eyebrow-cosmic">VISUAL ARCHIVE</span><h1>THROUGH THE <em>TUNNEL</em></h1><p>SCROLL TO TRAVEL</p></div><div className="tunnel-grid" aria-label="Gallery photo tunnel"><div className="vanishing"/>{galleryImages.map((image,i)=><button className={`tunnel-panel ${i===active?'active':''}`} style={{'--panel-index':i-active}} key={image.title} onClick={()=>setLightbox(i)}><img src={image.src} alt={image.alt}/><span>{image.title}</span></button>)}</div><div className="gallery-progress">{galleryImages.map((_,i)=><button key={i} aria-label={`Photo ${i+1}`} className={i===active?'active':''} onClick={()=>setActive(i)}/>)}</div>
-    {lightbox!==null&&<div className="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Photo viewer"><button className="lightbox-close" onClick={()=>setLightbox(null)} aria-label="Close"><X/></button><button aria-label="Previous photo" onClick={()=>setLightbox(v=>Math.max(0,v-1))}><ChevronLeft/></button><img src={galleryImages[lightbox].src} alt={galleryImages[lightbox].alt}/><button aria-label="Next photo" onClick={()=>setLightbox(v=>Math.min(galleryImages.length-1,v+1))}><ChevronRight/></button></div>}
+    if(lightbox===null)return undefined
+    const handleKeyDown=event=>{
+      if(event.key==='Escape')setLightbox(null)
+      if(event.key==='ArrowLeft')setLightbox(index=>Math.max(0,index-1))
+      if(event.key==='ArrowRight')setLightbox(index=>Math.min(galleryImages.length-1,index+1))
+    }
+    window.addEventListener('keydown',handleKeyDown)
+    return()=>window.removeEventListener('keydown',handleKeyDown)
+  },[lightbox])
+  const changePhoto=direction=>setLightbox(index=>Math.max(0,Math.min(galleryImages.length-1,index+direction)))
+  const handleTouchStart=event=>{touchStartX.current=event.changedTouches[0]?.clientX??null}
+  const handleTouchEnd=event=>{
+    if(touchStartX.current===null)return
+    const distance=event.changedTouches[0].clientX-touchStartX.current
+    touchStartX.current=null
+    if(Math.abs(distance)>50)changePhoto(distance<0?1:-1)
+  }
+  return <section className="gallery-page page-shell"><div className="gallery-copy"><span className="eyebrow-cosmic">{galleryPageCopy.eyebrow}</span><h1>{galleryPageCopy.title}</h1><p>{galleryPageCopy.description}</p></div><div className="gallery-results"><div className="gallery-grid" aria-label="Gallery photos">{visibleImages.map((image,index)=><button className="gallery-photo" type="button" key={image.id} onClick={()=>setLightbox(index)} aria-label={`Open ${image.alt}`}><img src={image.thumb} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async"/><span>{image.alt}</span></button>)}</div>{visibleCount<galleryImages.length&&<button className="outline-button gallery-load-more" type="button" onClick={()=>setVisibleCount(count=>Math.min(galleryImages.length,count+galleryPageCopy.pageSize))}>{galleryPageCopy.loadMore}</button>}</div>
+    {lightbox!==null&&<div className="lightbox-backdrop" role="dialog" aria-modal="true" aria-label={galleryPageCopy.viewerLabel} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}><button className="lightbox-close" onClick={()=>setLightbox(null)} aria-label="Close"><X/></button><button aria-label="Previous photo" onClick={()=>changePhoto(-1)} disabled={lightbox===0}><ChevronLeft/></button><div className="lightbox-image-wrap"><img src={galleryImages[lightbox].src} alt={galleryImages[lightbox].alt} width={galleryImages[lightbox].width} height={galleryImages[lightbox].height} decoding="async" fetchPriority="high"/><p>{galleryPageCopy.swipeHint}</p></div><button aria-label="Next photo" onClick={()=>changePhoto(1)} disabled={lightbox===galleryImages.length-1}><ChevronRight/></button></div>}
   </section>
 }

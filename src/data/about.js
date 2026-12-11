@@ -1,0 +1,30 @@
+import { DOMAIN_COUNT, PRIZE_POOL, ROUNDS } from '../config/event'
+
+export const aboutContent = {
+  eyebrow: 'ABOUT THE FESTIVAL',
+  headline: 'IDEAS THAT INSPIRE.',
+  subheadline: 'INNOVATION THAT MATTERS.',
+  introduction: 'Technology becomes meaningful when curiosity meets collaboration.',
+  explore: 'EXPLORE ENVISION',
+  stats: [
+    { value: DOMAIN_COUNT, label: 'Domains' },
+    { value: `₹${(PRIZE_POOL / 100000).toLocaleString('en-IN')}L`, label: 'Prize Pool' },
+    { value: ROUNDS, label: 'Rounds' },
+  ],
+  festivalLabel: 'TECHALFA 2.0',
+  festivalTitle: 'Biggest Tech Fest',
+  festivalDescription: 'TechAlfa 2.0 brings students together through learning, creation, competition, and collaboration.',
+  illustrationLabel: 'Exploration · Creation · Impact',
+  legacyEyebrow: 'OUR LEGACY',
+  legacyTitle: 'A LEGACY OF',
+  legacyEmphasis: 'innovation.',
+  legacyDescription: `ENVISION advances ideas from curiosity to working prototypes across ${DOMAIN_COUNT} challenge domains.`,
+  tags: ['#ENVISION', '#TechAlfa2'],
+  visionLabel: 'Vision',
+  visionDescription: 'Make innovation accessible, collaborative, and impact-driven for every student participant.',
+  missionLabel: 'Mission',
+  missionDescription: 'Create a disciplined festival where ideas become prototypes and teams grow through real challenges.',
+  finalEyebrow: 'THE FUTURE BEGINS WITH AN',
+  finalTitle: 'idea.',
+  register: 'REGISTER NOW',
+}

@@ -8,7 +8,7 @@ const workshopSchema=new mongoose.Schema({
   college:{type:String,required:true,trim:true,maxlength:160},
   branch:{type:String,required:true,trim:true,maxlength:100},
   academicYear:{type:String,required:true,trim:true,maxlength:50},
-  workshop:{type:String,required:true,enum:['Artificial Intelligence','Agentic AI','Data Science']},
+  workshop:{type:String,required:true,enum:['AI','Artificial Intelligence','Agentic AI','Data Science']},
   fee:{type:Number,required:true,enum:[899,1000]},
   transactionId:{type:String,required:true,select:false},
   transactionKey:{type:String,required:true,unique:true,select:false},

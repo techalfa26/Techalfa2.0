@@ -10,10 +10,11 @@ import workshopRoutes from './routes/workshopRoutes.js'
 
 const app = express()
 app.set('trust proxy', 1)
-const allowedOrigins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173')
+const allowedOrigins = new Set((process.env.CLIENT_ORIGIN || process.env.FRONTEND_ORIGIN || 'http://localhost:5173')
   .split(',')
   .map(origin => origin.trim())
   .filter(Boolean)
+  .map(origin => new URL(origin).origin))
 
 app.use(helmet({
   contentSecurityPolicy:{
@@ -25,12 +26,12 @@ app.use(helmet({
 }))
 app.use(cors({
   origin(origin, callback) {
-    return callback(null, !origin || allowedOrigins.includes(origin))
+    return callback(null, !origin || allowedOrigins.has(new URL(origin).origin))
   },
 }))
+app.use('/api/health', healthRoutes)
 app.use(express.json({ limit:'24kb', strict:true }))
 app.use('/api/registrations', registrationRoutes)
-app.use('/api/health', healthRoutes)
 app.use('/api/admin/registrations', adminRoutes)
 app.use('/api/contact', contactRoutes)
 app.use('/api/chat', chatRoutes)

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, RotateCcw } from 'lucide-react'
 import { domains, schedule } from '../data/content'
-import { PRIZE_POOL, HACKATHON_FEE, HACKATHON_TEAM_MIN, HACKATHON_TEAM_MAX, HACKATHON_EXPECTED_TEAMS, PRIZE_SPLIT, VENUE } from '../config/event'
+import { PRIZE_POOL, HACKATHON_FEE, HACKATHON_TEAM_MIN, HACKATHON_TEAM_MAX, HACKATHON_EXPECTED_TEAMS, PRIZE_SPLIT, VENUE_DISPLAY } from '../config/event'
 
 const eventItems=[
   {name:'ENVISION OVERVIEW',tag:'FLAGSHIP 24-HOUR HACKATHON',description:'A two-round student hackathon to build practical solutions across six challenge domains.'},
@@ -44,6 +44,6 @@ export default function Events({openRegistration}){
     <section className="journey-strip"><span className="eyebrow-cosmic">HACKATHON JOURNEY</span>{['Registration','Problem Statement','Development','Round 1','Round 2','Final','Results'].map((v,i)=><div key={v}><b>{i+1}</b><span>{v}</span></div>)}</section>
     <section className="schedule-cosmic"><span className="eyebrow-cosmic">WHY PARTICIPATE</span><h2>BUILD <em>BEYOND</em></h2><div className="vision-grid">{['Hands-on experience','Real-world problem solving','Team collaboration','Mentorship and technical exposure'].map((text,i)=><article key={text}><span>{String(i+1).padStart(2,'0')}</span><h3>{text}</h3></article>)}</div></section>
     <section className="schedule-cosmic"><span className="eyebrow-cosmic">FEST PROGRAM</span><h2>29–31 <em>JANUARY</em></h2><div className="cosmic-timeline"><article><time>29 JAN</time><div><h3>Workshops Day 1</h3></div></article><article><time>30 JAN</time><div><h3>Workshops Day 2 + ENVISION Hackathon Begins</h3></div></article><article><time>31 JAN</time><div><h3>ENVISION Hackathon Concludes</h3></div></article></div></section>
-    <section className="schedule-cosmic"><span className="eyebrow-cosmic">FAQ</span><h2>KNOWN <em>QUESTIONS</em></h2><div className="cosmic-timeline">{[['Team size',`${HACKATHON_TEAM_MIN}–${HACKATHON_TEAM_MAX} members; the team leader counts.`],['Registration fee',`₹${HACKATHON_FEE} per team.`],['Venue',VENUE],['Food','Food and refreshments will be arranged for participants. Detailed menu: To Be Announced.'],['Certificates','To Be Announced.'],['Refund policy','To Be Announced.']].map(([q,a])=><article key={q}><time>{q}</time><div><h3>{a}</h3></div></article>)}</div></section>
+    <section className="schedule-cosmic"><span className="eyebrow-cosmic">FAQ</span><h2>KNOWN <em>QUESTIONS</em></h2><div className="cosmic-timeline">{[['Team size',`${HACKATHON_TEAM_MIN}–${HACKATHON_TEAM_MAX} members; the team leader counts.`],['Registration fee',`₹${HACKATHON_FEE} per team.`],['Venue',VENUE_DISPLAY],['Food','Food and refreshments will be arranged for participants. Detailed menu: To Be Announced.'],['Certificates','To Be Announced.'],['Refund policy','To Be Announced.']].map(([q,a])=><article key={q}><time>{q}</time><div><h3>{a}</h3></div></article>)}</div></section>
   </div>
 }

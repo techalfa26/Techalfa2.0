@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, Copy, Download, Plus, Trash2, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Copy, Download, LoaderCircle, Plus, Trash2, X } from 'lucide-react'
+import { api } from '../utils/api'
+
+const techalfaLogo='/techalfa-logo.webp'
 
 const draftKey = 'envision-registration-draft-v1'
 const blankMember = () => ({ name:'', email:'', phone:'' })
@@ -35,7 +38,7 @@ function readDraft() {
           ...empty,
           leader,
           teamName:typeof saved.data.teamName === 'string' ? saved.data.teamName : '',
-          members:members.length ? members : [blankMember()],
+          members,
           transactionId:typeof saved.data.transactionId === 'string' ? saved.data.transactionId : '',
           termsAccepted:saved.data.termsAccepted === true,
         },
@@ -258,24 +261,7 @@ export default function RegistrationModal({ close }) {
       termsAccepted:data.termsAccepted,
     }
     try {
-      const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
-      const response = await fetch(`${apiBase}/api/registrations/envision`, {
-        method:'POST',
-        headers:{ 'Content-Type':'application/json' },
-        body:JSON.stringify(payload),
-      })
-      let result
-      try {
-        result = await response.json()
-      } catch {
-        throw new Error('The server returned an unreadable response. Your draft is saved; please try again.')
-      }
-      if (!response.ok) {
-        if (Array.isArray(result.fields)) {
-          setErrors(Object.fromEntries(result.fields.map(field => [field.field,field.message])))
-        }
-        throw new Error(result.error || 'Registration could not be completed. Please try again.')
-      }
+      const result = await api.post('/api/registrations/envision', payload, { retryAction:submit })
       removeSavedDraft()
       setSuccess({
         ...result.summary,
@@ -283,6 +269,7 @@ export default function RegistrationModal({ close }) {
         leaderName:payload.leader.name,
       })
     } catch (error) {
+      if (error.fields.length) setErrors(Object.fromEntries(error.fields.map(field => [field.field, field.message])))
       setApiError(error.message || 'The server could not be reached. Your draft is saved; please try again.')
     } finally {
       submissionLock.current = false
@@ -323,7 +310,7 @@ export default function RegistrationModal({ close }) {
       setApiError('Allow pop-ups to print or save your registration summary as PDF.')
       return
     }
-    printWindow.document.write(`<!doctype html><html><head><title>ENVISION ${escapeHtml(success.registrationId)}</title><style>body{font:16px Arial,sans-serif;color:#111B43;padding:48px;max-width:760px;margin:auto}h1{font-size:38px}table{width:100%;border-collapse:collapse}td{padding:14px;border:3px solid #111B43}td:first-child{font-weight:bold;background:#FFD447}small{display:block;margin-top:28px}</style></head><body><p>TECHALFA 2.0 · ENVISION</p><h1>Registration Summary</h1><table>${rows.map(([key,value]) => `<tr><td>${escapeHtml(key)}</td><td>${escapeHtml(value)}</td></tr>`).join('')}</table><small>Payment verification is pending. This receipt does not confirm payment.</small><script>window.onload=()=>window.print()</script></body></html>`)
+    printWindow.document.write(`<!doctype html><html><head><title>ENVISION ${escapeHtml(success.registrationId)}</title><style>body{font:16px Arial,sans-serif;color:#070A12;padding:48px;max-width:760px;margin:auto}h1{font-size:38px}table{width:100%;border-collapse:collapse}td{padding:14px;border:2px solid #0E1424}td:first-child{font-weight:bold;background:#F2B632}small{display:block;margin-top:28px}</style></head><body><p>TECHALFA 2.0 · ENVISION</p><h1>Registration Summary</h1><table>${rows.map(([key,value]) => `<tr><td>${escapeHtml(key)}</td><td>${escapeHtml(value)}</td></tr>`).join('')}</table><small>Payment verification is pending. This receipt does not confirm payment.</small><script>window.onload=()=>window.print()</script></body></html>`)
     printWindow.document.close()
     printWindow.opener = null
   }
@@ -347,7 +334,6 @@ export default function RegistrationModal({ close }) {
         <button ref={closeRef} className="modal-close" onClick={openCloseConfirmation} aria-label="Close registration"><X/></button>
         {success ? (
           <div className="success-state">
-              <div className="confetti" aria-hidden="true">{Array.from({ length:16 },(_,index)=><i key={index} style={{'--confetti-index':index}}/>)}</div>
             <span className="success-ring"><Check aria-hidden="true"/></span>
             <span className="eyebrow">ENVISION · TECHALFA 2.0</span>
             <h2 id="registration-title">Registration Successful 🎉</h2>
@@ -369,13 +355,13 @@ export default function RegistrationModal({ close }) {
         ) : (
           <>
             <div className="modal-head">
-              <img className="registration-brand-mark" src="/assets/techalfa-mark.png" alt="TechAlfa globe"/>
+              <img className="registration-brand-mark" src={techalfaLogo} alt="TechAlfa" width="74" height="74" decoding="async"/>
               <span className="eyebrow">ENVISION · TEAM REGISTRATION</span>
               <h2 id="registration-title">{stepNames[step - 1]}</h2>
               <p>Complete each step to register your team of 1–5 students.</p>
             </div>
             <div className="registration-progress" role="progressbar" aria-label={`Step ${step} of 5`} aria-valuemin={1} aria-valuemax={5} aria-valuenow={step}>
-              <div className="progress-track"><motion.span animate={{width:`${step * 20}%`}} transition={{duration:.25}}/></div>
+              <div className="progress-track"><span style={{width:`${step * 20}%`}}/></div>
               <div className="progress-labels">{stepNames.map((name,index)=><span className={index + 1 <= step?'active':''} key={name}>{index + 1}. {name}</span>)}</div>
             </div>
 
@@ -403,7 +389,7 @@ export default function RegistrationModal({ close }) {
               {errors.members && <p className="error-text" role="alert">{errors.members}</p>}
               <div className="member-card leader-card"><span>TEAM LEADER · MEMBER 1</span><strong>{data.leader.name || 'Complete leader details in Step 1'}</strong></div>
               {data.members.map((member,index) => <div className="member-card" key={index}>
-                <div className="member-head"><strong>Team Member {index + 2}</strong><button type="button" disabled={data.members.length <= 1} onClick={() => setData(current => ({ ...current, members:current.members.filter((_,memberIndex) => memberIndex !== index) }))} aria-label={`Remove team member ${index + 2}`}><Trash2 size={16}/> Remove</button></div>
+                <div className="member-head"><strong>Team Member {index + 2}</strong><button type="button" onClick={() => setData(current => ({ ...current, members:current.members.filter((_,memberIndex) => memberIndex !== index) }))} aria-label={`Remove team member ${index + 2}`}><Trash2 size={16}/> Remove</button></div>
                 <div className="form-grid">
                   <FormField errors={errors} name="name" errorKey={`members.${index}.name`} label="Full Name" value={member.name} onChange={event => updateMember(index,event)}/>
                   <FormField errors={errors} name="email" errorKey={`members.${index}.email`} label="Email Address" value={member.email} onChange={event => updateMember(index,event)} type="email"/>
@@ -417,10 +403,7 @@ export default function RegistrationModal({ close }) {
 
             {step === 4 && <div className="payment-layout">
               <div className="fee-panel"><span>ENVISION Registration Fee</span><strong>₹1,000</strong><small>per team</small></div>
-              <div className="qr-panel"><img src="/assets/payment-qr.png" alt="ENVISION payment QR code" onError={event => {
-                event.currentTarget.hidden = true
-                event.currentTarget.nextElementSibling.hidden = false
-              }}/><div className="qr-placeholder" hidden><strong>PAYMENT QR</strong><span>Organizer payment QR to be supplied.</span></div>
+              <div className="qr-panel"><div className="qr-placeholder"><strong>ENVISION PAYMENT QR</strong><span>Organizer QR to be supplied.</span></div>
                 <p>Scan → Pay ₹1,000 → Enter UTR / Transaction ID</p>
               </div>
               <FormField errors={errors} name="transactionId" label="Transaction ID / UTR" value={data.transactionId} onChange={event => {
@@ -428,10 +411,10 @@ export default function RegistrationModal({ close }) {
                 setErrors(current => ({ ...current, transactionId:undefined }))
               }} minLength={8} maxLength={25} autoComplete="off" placeholder="8–25 letters or numbers"/>
               <div className="consent-wrap" data-field="termsAccepted">
-                <label className="consent"><input type="checkbox" checked={data.termsAccepted} onChange={event => {
+                <div className="consent"><input id="envision-terms-accepted" type="checkbox" checked={data.termsAccepted} onChange={event => {
                   setData(current => ({ ...current, termsAccepted:event.target.checked }))
                   setErrors(current => ({ ...current, termsAccepted:undefined }))
-                }}/>I accept the <button type="button" onClick={() => setTermsOpen(true)}>Terms and Conditions</button>.</label>
+                }}/><label htmlFor="envision-terms-accepted">I accept the</label><button type="button" onClick={() => setTermsOpen(true)}>Terms and Conditions</button><a href="/terms" target="_blank" rel="noreferrer">Full policy</a></div>
                 {errors.termsAccepted && <small role="alert">{errors.termsAccepted}</small>}
               </div>
             </div>}
@@ -451,7 +434,7 @@ export default function RegistrationModal({ close }) {
               {step > 1 && <button className="btn secondary" onClick={() => { setApiError(''); setStep(current => current - 1) }} disabled={loading}><ArrowLeft size={17}/> Back</button>}
               {step < 5
                 ? <button className="btn primary" onClick={moveNext}>Next <ArrowRight size={17}/></button>
-                : <button className="btn primary" onClick={submit} disabled={loading}>{loading?'Submitting…':'Submit Registration'} <ArrowRight size={17}/></button>}
+                : <button className="btn primary" onClick={submit} disabled={loading}>{loading?<><LoaderCircle className="button-spinner" size={17}/> Submitting…</>:<>Submit Registration <ArrowRight size={17}/></>}</button>}
             </div>
           </>
         )}
