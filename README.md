@@ -1,37 +1,37 @@
 # TECHALFA 2.0
 
-TechAlfa 2.0 is a React/Vite event site with an Express API and MongoDB storage. The UI follows the supplied TechAlfa home-page design: dark HUD surfaces, gold and cyan details, Bebas Neue display type, Montserrat body text, shared docks, and animated point-cloud artwork.
+TechAlfa 2.0 is a React/Vite event site with an Express API. Hackathon registrations use Firebase Realtime Database; organizer access uses Firebase Authentication. MongoDB is optional and used only to persist contact messages.
 
 ## Project structure
 
 - `src/` — React application, route pages, shared layout, styles, data, and config.
-- `client/.env.example` — Vite API URL template. Copy to `client/.env` when using a separate API origin.
-- `server/src/` — Express application, MongoDB models, API routes, validators, and registration services.
-- `server/.env.example` — backend environment template.
+- `.env.local` — local Firebase Web SDK configuration consumed by Vite.
+- `client/.env.example` — optional production API URL template; Vite reads the project-root environment files.
+- `server/src/` — Express application, API routes, validators, Firebase registration services, and optional contact-message persistence.
+- `.env.example` — canonical backend environment template. The API reads the project-root `.env`.
 - `public/` — static public assets.
 
 The existing Vite app is configured at the repository root, so source remains in `src/` rather than `client/src/`. The `client/` directory holds its Vite environment file.
 
 ## Local development
 
-Requirements: Node.js 20.19+ and MongoDB 7+ (local service or MongoDB Atlas).
+Requirements: Node.js 20.19+ and Firebase project access. MongoDB is needed only if contact messages should be persisted.
 
-1. Copy `.env.example` to `.env` and set `MONGODB_URI` and a long random `ADMIN_API_KEY`.
-2. Optionally copy `client/.env.example` to `client/.env`. Leave `VITE_API_URL` empty to use the Vite `/api` proxy. When calling the API directly, set it to the API origin only, such as `http://localhost:3001` (do not append `/api`).
+1. Copy `.env.example` to `.env` if setting up another environment. The local `.env.local` contains the supplied public Firebase Web SDK configuration. Keep backend credentials in `.env`, never in `.env.local`.
+2. Leave `VITE_API_URL` empty for local development. Vite proxies `/api` to `API_PROXY_TARGET` (default `http://127.0.0.1:3001`).
 3. Install dependencies:
 
    ```sh
    npm install
    ```
 
-4. Start the server and client in separate terminals:
+4. Start the API and frontend together:
 
    ```sh
-   npm run dev:server
    npm run dev
    ```
 
-   The API defaults to `http://localhost:3001`; Vite defaults to `http://localhost:5173`. The API starts even if MongoDB is unavailable, keeps `/api/health` responsive, and logs/retries the database connection.
+   This builds the gallery, starts the API on port `3001`, and starts Vite on port `5173`; the API loads the repository-root `.env` before initializing Firebase Admin. If Vite cannot start (for example, because another Vite instance owns its lock), the launcher reports the failure and leaves the API running. Resolve the Vite startup error, stop the remaining API with `Ctrl+C`, then run `npm run dev` again. Startup logs missing or invalid Firebase variable names only; credential values are never logged. MongoDB is not required for API startup or hackathon registration. The contact endpoint connects to MongoDB only when used and returns `503` if its optional storage is unavailable. Use `npm run api` to run the API independently without Vite.
 
 5. Run checks:
 
@@ -46,54 +46,75 @@ Requirements: Node.js 20.19+ and MongoDB 7+ (local service or MongoDB Atlas).
 Backend values are read from the repository-root `.env` by the supplied npm scripts. `server/.env.example` contains the same backend template for deployments or manual server setup.
 
 - `PORT` — API port (default `3001`).
-- `MONGODB_URI` — MongoDB connection string.
+- `VITE_PORT` — Vite development port (default `5173`).
+- `API_PROXY_TARGET` — local Vite proxy target (default `http://127.0.0.1:3001`); set this if the API uses a different port.
+- `MONGODB_URI` — optional MongoDB connection string, used only by contact-message persistence.
+- `FIREBASE_DATABASE_URL` — HTTPS Realtime Database origin for backend registration writes (for example, `https://<database-name>.firebasedatabase.app`).
+- `FIREBASE_SERVICE_ACCOUNT_JSON` — optional backend-only service-account JSON with `project_id`, `client_email`, and `private_key`; never expose it in frontend environment variables or source control. Keep the JSON valid and encode private-key line breaks as `\n` (a JSON-stringified service-account object works).
+- `GOOGLE_APPLICATION_CREDENTIALS` — alternative to inline JSON; path to a local service-account JSON file. The API validates the file before initializing Admin SDK services. Never commit the file.
 - `CLIENT_ORIGIN` — allowed browser client origin (default `http://localhost:5173`). Comma-separated origins are supported; schemes and trailing slashes are normalized.
-- `ADMIN_API_KEY` — required organizer key, sent as `x-admin-api-key`.
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` — reserved optional mail settings.
-- `ANTHROPIC_API_KEY` — optional; the chatbot works from its local FAQ without it.
-- `VITE_API_URL` — optional API origin in `client/.env`; blank uses the Vite `/api` proxy. In production, set this to the deployed API origin (for example `https://api.example.com`), without `/api`.
+- `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_DATABASE_URL`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`, and `VITE_FIREBASE_MEASUREMENT_ID` — public Firebase Web SDK settings loaded from the project-root `.env.local`. These do not grant Admin access.
+- `VITE_API_URL` — optional API origin in the project-root `.env.local` or client build environment; blank uses the Vite `/api` proxy locally. In production, set this to the deployed API origin without a trailing slash or `/api` suffix.
 
-Do not commit `.env` files or use the sample admin key in production.
+Do not commit `.env` files or credentials in production.
+
+## Firebase registration and admin setup
+
+The Firebase Web SDK configuration in `src/firebase.js` is loaded from `VITE_FIREBASE_*` settings and initializes one reusable App, Authentication, and Realtime Database client for organizer sign-in and the admin dashboard. Participant submissions go through the Express API without Firebase Authentication accounts. Registration data is written directly to Realtime Database with the Firebase Admin SDK; UTR is the only payment field. Store `FIREBASE_SERVICE_ACCOUNT_JSON` or `GOOGLE_APPLICATION_CREDENTIALS` and `FIREBASE_DATABASE_URL` only in the backend environment (the repository-root `.env` locally); never add service-account credentials to `VITE_*` settings or commit them. The API validates the database URL and selected service-account source before serving registration requests.
+
+1. In Firebase Console, enable **Email/Password** sign-in for organizers. Participants do not create Firebase Authentication accounts.
+2. Provide the backend with either service-account JSON in `FIREBASE_SERVICE_ACCOUNT_JSON` or a local service-account file path in `GOOGLE_APPLICATION_CREDENTIALS`, plus `FIREBASE_DATABASE_URL`. Grant this service account Realtime Database access. Keep the key server-side and out of source control.
+3. Create Realtime Database, then deploy repository rules with Firebase CLI: `firebase deploy --only database --project techalfa-web`. The rules deny public registration reads/writes; only authorized admins can read/update registrations through the client. The backend Admin SDK performs validated participant writes.
+4. Create each organizer account in Firebase Authentication using the console. Sign in at `/admin/login`; if the account is not authorized, the page displays the authenticated UID and exact database path. As a Firebase project owner/editor, add `admins/<uid>` with boolean value `true` in the Realtime Database Data view, or use the authenticated Firebase CLI: `firebase database:set /admins/<uid> true --project techalfa-web`. Confirm the UID is copied exactly from the login page. Never give project-owner access to the organizer account solely to bypass this allowlist; do not make `admins` writable from the client.
+5. Visit `/admin/login` to authenticate; successful admins are sent to `/admin/dashboard`. The dashboard subscribes to registrations in real time.
+
+Keep the Firebase project’s Authentication and Realtime Database services enabled and deploy the database rules before accepting registrations. Firebase rules protect participant data; never replace them with public read access.
+
+The admin verifier checks the currently signed-in Firebase UID against the exact path `admins/<uid>` and requires the stored value to be boolean `true`. A missing/false value is reported as an unregistered admin; a database permission/network failure is reported separately. Authentication by itself does not grant dashboard access.
+
+## Gallery assets
+
+The Gallery page is generated exclusively from supported image files (`jpg`, `jpeg`, `png`, `webp`, `heic`, `heif`) found directly inside the repository `Gallery/` folder. `npm run dev` and `npm run build` automatically run `scripts/build-gallery.mjs` first; files in other folders and external URLs are not included.
 
 ## Routes and API
 
-Public pages: `/`, `/about`, `/sponsors`, `/gallery`, `/team`, `/contact`, `/workshop`, `/envision`, `/status`, and `/terms`. `/admin` is intentionally not linked in public navigation. Unknown routes show a branded 404 page. The old `/events` path redirects to `/envision`.
+Public pages: `/`, `/about`, `/sponsors`, `/gallery`, `/team`, `/contact`, `/status`, `/rulebook`, and `/terms`. The About page links to the official Rulebook and Terms & Conditions. Both document pages include on-demand branded PDF downloads. `/admin/login` and `/admin/dashboard` are not linked in public navigation; `/admin` redirects to login. Unknown routes show a branded 404 page.
 
-- `POST /api/registrations/envision` — create a team registration (`ENV27-000001` series).
-- `GET /api/registrations/envision/:registrationId` — public-safe lookup with masked contact details.
-- `POST /api/registrations/workshop` — create a workshop registration (`TWS27-000001` series); fee is calculated by the server.
-- `GET /api/registrations/workshop/:registrationId` — public-safe workshop lookup.
+- `POST /api/registrations/hackathon` — accept validated JSON registration data, including the required UTR, and save it using the backend Firebase Admin SDK.
+- `POST /api/registrations/hackathon/:registrationId/status` — return only payment status and registration date after verifying leader email and transaction reference.
+- Firebase Realtime Database — stores registration data and duplicate-protection indexes; client reads and updates require an authorized admin UID.
+- Firebase Authentication — organizer Email/Password sign-in; participants do not authenticate.
 - `POST /api/contact` — submit a contact message.
 - `POST /api/chat` — local FAQ response.
 - `GET /api/health` — fast API liveness check; does not access MongoDB.
-- `GET /api/health/db` — optional MongoDB readiness check.
-- `GET /api/admin/registrations`, `/workshops`, `/stats`, and `/export.csv` — admin-only lists, stats, and Envision CSV.
-- `GET /api/admin/registrations/workshops/export.csv` — admin-only Workshop CSV.
-- `PATCH /api/admin/registrations/:registrationId/payment-status` and `/workshops/:registrationId/payment-status` — admin-only payment status updates.
+- `GET /api/health/firebase` — Firebase Admin readiness; checks a small Realtime Database read and reports database state and missing/invalid variable names only, never credential values.
+- `GET /api/health/db` — optional contact-message MongoDB readiness check; not the registration database health check.
 
-Admin registration APIs require `x-admin-api-key`. The `/admin` UI keeps the key only in tab session storage. Envision drafts are saved locally and removed after successful submission; registrations themselves are stored only by the server.
+The registration endpoint writes validated JSON records directly to Firebase Realtime Database. The organizer dashboard reads and updates records through the Firebase client SDK after Firebase Authentication and the `admins/<uid>` allowlist check. Database rules enforce the same authorization. Registration drafts are saved locally and removed after successful submission.
 
 ## Event settings
 
-Event values live in `src/config/event.js`: TechAlfa 2.0, 29–31 January 2027, venue To Be Announced, ₹1,00,000 prize pool and split, Envision team size 1–5, ₹1,000 per team, top 40% advance, and workshop price ₹899 until 31 December 2026 IST then ₹1,000. The API independently enforces the registration values and workshop fee.
+Event values live in `src/config/event.js`: TechAlfa 2.0, 3rd Edition, Reveal Soon venue, ₹1,00,000 prize pool, teams of 2–4, two evaluation rounds, five official domains, and ₹1,000 per team. Official document content is maintained in `src/data/officialDocuments.js`.
 
 ## Deployment
 
-1. Provision MongoDB Atlas and configure network access for the server host.
-2. Deploy `server/` to Render or Railway. Set `MONGODB_URI`, `PORT`, `CLIENT_ORIGIN`, and a strong `ADMIN_API_KEY`; start with `npm run api` from the repository root (or `node server/src/server.js` with the server environment loaded).
-3. Deploy the Vite client to Vercel or Netlify with `npm run build` and `dist` as the output directory. Set `VITE_API_URL` to the API's HTTPS origin (without `/api`) in the Vite environment.
-4. Configure the production client URL in `CLIENT_ORIGIN`. Use HTTPS for both deployments and rotate any exposed API key.
+No platform-specific deployment manifest is present in this repository, so the production host cannot be verified from code alone.
+
+1. Deploy the Express API to a Node.js host that supports long-running HTTP services. Set `PORT`, `CLIENT_ORIGIN`, `FIREBASE_DATABASE_URL`, and one of `FIREBASE_SERVICE_ACCOUNT_JSON` or `GOOGLE_APPLICATION_CREDENTIALS` in its private environment, then run `npm run api`. Set `MONGODB_URI` only if contact messages should be persisted.
+2. Deploy the Vite client as a static site using `npm run build` and `dist` as the output directory. Set all `VITE_FIREBASE_*` values and `VITE_API_URL` in the client build environment. Local proxy settings do not apply to a production static build.
+3. Configure `CLIENT_ORIGIN` to the exact production client origin, set the Firebase Admin configuration in the backend secret manager, deploy `database.rules.json` and `storage.rules`, and verify `GET /api/health` and `GET /api/health/firebase`. The latter checks read/metadata access without writing test records. Never expose service-account credentials in the client build.
 
 ## Assets and credits
 
-The TechAlfa logo is supplied with the project. Google Fonts (Bebas Neue, Montserrat, Sometype Mono) are loaded using their public stylesheet. The Three.js point-cloud artwork is generated in project code; no third-party 3D model is bundled. No additional CC-BY assets are currently included.
+The TechAlfa logo is supplied with the project. Google Fonts (Allura, Bebas Neue, Montserrat, Sometype Mono) are loaded using their public stylesheet. Existing event gallery assets are used where applicable.
 
 ## Manual test checklist
 
-- Submit Envision registrations with one and five total team members; try invalid inputs and duplicate team name / UTR.
-- Check Workshop registration before and after the 31 December 2026 IST early-bird boundary, including duplicate UTR.
+- Submit JSON hackathon registrations without signing in with teams of two and four; try invalid inputs and duplicate team name / UTR.
 - Submit contact form; test chatbot response and offline fallback.
-- Look up both `ENV27-…` and `TWS27-…` at `/status`; verify contact details are masked.
-- In `/admin`, test API-key login, both track tabs, search/status filters, details drawer, verify/reject, stats and both CSV exports.
+- Look up a TechAlfa registration at `/status` with its ID, leader email and transaction reference; verify only payment status and registration date are returned.
+- In `/admin/login`, test authorized and unauthorized Firebase accounts; in `/admin/dashboard`, test live registration updates, search/status filters, details drawer, payment verification, CSV export and logout.
 - Stop the API and confirm Home loads without a toast; a failed registration, contact, chat, or status action retries and then shows a dismissible toast.
 - Check layout at 360, 768, 1280 and 1920px; disable WebGL and enable reduced motion to confirm fallbacks.
+#   T e c h a l f a 2 . 0  
+ 
