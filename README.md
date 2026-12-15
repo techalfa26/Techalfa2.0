@@ -99,11 +99,13 @@ Event values live in `src/config/event.js`: TechAlfa 2.0, 3rd Edition, Reveal So
 
 ## Deployment
 
-No platform-specific deployment manifest is present in this repository, so the production host cannot be verified from code alone.
+The Vercel deployment serves the Vite client from `dist` and the existing Express API through the catch-all Node.js function at `api/[...path].js`. Vercel routes `/api/*` to that function; no rewrite is needed. The function exports `server/src/app.js`, so the same validation, Firebase registration service, payment verification, and contact handler are used in development and production. `server/src/server.js` remains the long-running entry point for local development and non-serverless Node.js hosts.
 
-1. Deploy the Express API to a Node.js host that supports long-running HTTP services. Set `PORT`, `CLIENT_ORIGIN`, `FIREBASE_DATABASE_URL`, and one of `FIREBASE_SERVICE_ACCOUNT_JSON` or `GOOGLE_APPLICATION_CREDENTIALS` in its private environment, then run `npm run api`. Set `MONGODB_URI` only if contact messages should be persisted.
-2. Deploy the Vite client as a static site using `npm run build` and `dist` as the output directory. Set all `VITE_FIREBASE_*` values and `VITE_API_URL` in the client build environment. Local proxy settings do not apply to a production static build.
-3. Configure `CLIENT_ORIGIN` to the exact production client origin, set the Firebase Admin configuration in the backend secret manager, deploy `database.rules.json` and `storage.rules`, and verify `GET /api/health` and `GET /api/health/firebase`. The latter checks read/metadata access without writing test records. Never expose service-account credentials in the client build.
+1. Deploy the repository root as the Vercel project root with the Vite build (`npm run build`) and `dist` output directory. Vercel must include the root `api/` function directory in the deployment.
+2. Set `CLIENT_ORIGIN=https://techalfa20.vercel.app` in Vercel's private environment settings. Add any intended preview origins explicitly if preview deployments need browser access.
+3. Set `FIREBASE_DATABASE_URL` and `FIREBASE_SERVICE_ACCOUNT_JSON` as private Vercel environment variables (or use an available service-account file with `GOOGLE_APPLICATION_CREDENTIALS`). Preserve the existing Firebase project and Realtime Database; do not put Admin credentials in any `VITE_*` variable. `MONGODB_URI` is also required if contact messages are to be persisted.
+4. Set the public `VITE_FIREBASE_*` values needed by the client build. Leave `VITE_API_URL` empty/unset for this same-origin Vercel deployment; the frontend calls `/api`, and local Vite proxy settings do not apply to production. If using a separate API host instead, configure that actual host explicitly rather than guessing a URL.
+5. Deploy `database.rules.json` and `storage.rules` as before. After deployment, verify `GET /api/health`, `GET /api/health/firebase`, and safe invalid-body responses from both POST endpoints. The Firebase readiness check reads metadata only; do not test registration by submitting a valid registration.
 
 ## Assets and credits
 
