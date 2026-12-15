@@ -1,0 +1,459 @@
+.sponsors-reference-page {
+  padding-top: 72px;
+  color: #0b1c30;
+  font-family: 'Geist', 'Montserrat', sans-serif;
+}
+
+.sponsors-ref-container,
+.sponsors-ref-hero-inner {
+  width: min(1200px, 100%);
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 24px;
+  padding-left: 24px;
+}
+
+.sponsors-ref-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 0;
+  border-bottom: 1px solid #e2e8f0;
+  background:
+    radial-gradient(circle at 14% 20%, rgba(219, 225, 255, .85) 0%, transparent 44%),
+    radial-gradient(circle at 86% 24%, rgba(234, 221, 255, .72) 0%, transparent 42%),
+    radial-gradient(circle at 52% 85%, rgba(255, 219, 206, .55) 0%, transparent 45%),
+    linear-gradient(135deg, #fff 0%, #f8faff 55%, #fffbf8 100%);
+}
+
+.sponsors-ref-grid-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, .16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, .16) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.sponsors-ref-decoration {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sponsors-ref-shape {
+  position: absolute;
+  border: 1px solid;
+}
+
+.sponsors-ref-circle {
+  top: -48px;
+  left: -48px;
+  width: 224px;
+  height: 224px;
+  border-color: rgba(219, 225, 255, .7);
+  border-radius: 50%;
+  background: rgba(238, 240, 255, .75);
+}
+
+.sponsors-ref-orange {
+  right: 56px;
+  bottom: -40px;
+  width: 208px;
+  height: 112px;
+  border-color: rgba(255, 219, 206, .7);
+  border-radius: 12px;
+  background: rgba(255, 237, 231, .7);
+  transform: rotate(-6deg);
+}
+
+.sponsors-ref-purple {
+  display: none;
+  top: 32px;
+  right: 96px;
+  width: 96px;
+  height: 96px;
+  border-color: rgba(234, 221, 255, .7);
+  border-radius: 8px;
+  background: rgba(247, 237, 255, .7);
+  transform: rotate(12deg);
+}
+
+.sponsors-ref-geometry {
+  position: absolute;
+  top: 16px;
+  right: 32px;
+  width: 280px;
+  height: 220px;
+  opacity: .8;
+}
+
+.sponsors-ref-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sponsors-ref-badges,
+.sponsors-ref-anchor-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sponsors-ref-badge {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border: 1px solid;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(11, 28, 48, .06);
+  font: 500 12px/16px 'Geist', 'Montserrat', sans-serif;
+  white-space: nowrap;
+}
+
+.sponsors-ref-badge svg { width: 16px; height: 16px; }
+.badge-blue { border-color: #dbe1ff; background: rgba(255,255,255,.95); color: #002a78; }
+.badge-blue svg { color: #004ac6; }
+.badge-green { border-color: #85f8c4; background: rgba(230,250,240,.95); color: #003825; }
+.badge-green svg { color: #006243; }
+
+.sponsors-ref-heading { display: flex; max-width: 800px; flex-direction: column; gap: 8px; }
+.sponsors-reference-page .sponsors-ref-heading h1 {
+  margin: 0;
+  color: #0b1c30;
+  font: 700 clamp(28px, 3.34vw, 40px)/1.2 'Space Grotesk', sans-serif;
+  letter-spacing: -.75px;
+  text-wrap: balance;
+}
+
+.sponsors-reference-page .sponsors-ref-heading p {
+  max-width: 760px;
+  margin: 0;
+  color: #38485d;
+  font: 400 16px/26px 'Geist', 'Montserrat', sans-serif;
+  text-wrap: pretty;
+}
+
+.sponsors-ref-anchor-links a {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b1c30;
+  font: 600 14px/20px 'Geist', 'Montserrat', sans-serif;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.sponsors-ref-anchor-links a:nth-child(1):hover { border-color: #dbe1ff; background: #eef0ff; color: #002a78; }
+.sponsors-ref-anchor-links a:nth-child(2):hover { border-color: #85f8c4; background: #e6faf0; color: #003825; }
+
+.sponsors-reference-page a:focus-visible {
+  outline: 2px solid #004ac6;
+  outline-offset: 3px;
+}
+
+.sponsors-reference-page [id] { scroll-margin-top: 88px; }
+.sponsors-reference-section { padding: 48px 0; background: #fff; }
+.sponsors-section-content { display: flex; flex-direction: column; gap: 24px; }
+
+.sponsors-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sponsors-section-heading > div { display: flex; flex-direction: column; gap: 4px; }
+.sponsors-section-label { font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; letter-spacing: .4px; text-transform: uppercase; }
+.label-blue { color: #004ac6; }
+.label-purple { color: #712ae2; }
+.label-orange { color: #a73a00; }
+.label-coral { color: #bc0b3b; }
+.label-green { color: #006243; }
+
+.sponsors-reference-page .sponsors-section-heading h2 {
+  margin: 0;
+  color: #0b1c30;
+  font: 700 30px/38px 'Space Grotesk', sans-serif;
+  letter-spacing: -.5px;
+}
+
+.sponsors-reference-page .sponsors-section-heading > p {
+  max-width: 420px;
+  margin: 0;
+  color: #38485d;
+  font: 400 13px/20px 'Geist', 'Montserrat', sans-serif;
+  text-align: right;
+}
+
+.sponsors-title-card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+  border: 1px solid #dbe1ff;
+  border-radius: 24px;
+  background: #eef0ff;
+  box-shadow: 0 1px 2px rgba(11, 28, 48, .06);
+  transition: transform 150ms cubic-bezier(.2, 0, 0, 1), box-shadow 150ms ease;
+}
+
+.sponsors-title-card:hover,
+.sponsors-powered-card:hover,
+.sponsors-tier-slot:hover,
+.sponsors-community-slot:hover,
+.sponsors-cta-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(11, 28, 48, .12); }
+
+.sponsors-title-art {
+  display: flex;
+  min-height: 160px;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  border: 1px solid #dbe1ff;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.sponsors-title-art-inner { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.sponsors-title-mark { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1px solid #dbe1ff; border-radius: 8px; background: #eef0ff; color: #004ac6; }
+.sponsors-title-mark svg { width: 24px; height: 24px; }
+.sponsors-title-art-inner > span:not(.sponsors-title-mark) { color: #0b1c30; font: 600 18px/26px 'Space Grotesk', sans-serif; }
+.sponsors-title-art-inner > small { color: #004ac6; font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; }
+.sponsor-reference-logo { display: block; max-width: min(100%, 260px); max-height: 90px; object-fit: contain; }
+.sponsor-reference-name { color: #0b1c30; font: 600 20px/1.3 'Space Grotesk', sans-serif; text-align: center; }
+
+.sponsors-title-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; color: #002a78; }
+.sponsors-inline-label { padding: 4px 12px; border: 1px solid #dbe1ff; border-radius: 999px; background: #fff; color: #004ac6; font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; }
+.sponsors-reference-page .sponsors-title-copy h3 { margin: 0; color: #002a78; font: 600 22px/30px 'Space Grotesk', sans-serif; letter-spacing: -.25px; }
+.sponsors-reference-page .sponsors-title-copy p { margin: 0; color: #002a78; font: 400 15px/24px 'Geist', 'Montserrat', sans-serif; }
+
+.sponsors-powered-section,
+.sponsors-silver-section {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.sponsors-powered-texture { opacity: .6; }
+.sponsors-powered-section .sponsors-ref-container { position: relative; z-index: 1; }
+.sponsors-powered-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+
+.sponsors-powered-card {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #eaddff;
+  border-radius: 16px;
+  background: #f7edff;
+  color: #3f008e;
+  text-decoration: none;
+  transition: transform 150ms cubic-bezier(.2, 0, 0, 1), box-shadow 150ms ease;
+}
+
+.sponsors-powered-art {
+  display: flex;
+  min-height: 120px;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: 1px solid #eaddff;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.sponsors-card-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sponsors-card-caption > span { font: 600 14px/20px 'Geist', 'Montserrat', sans-serif; }
+.sponsors-card-caption > small { color: #712ae2; font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; white-space: nowrap; }
+.sponsors-powered-card .sponsor-reference-logo,
+.sponsors-community-slot .sponsor-reference-logo { max-width: min(100%, 300px); max-height: 120px; }
+.sponsors-powered-card { width: 100%; max-width: 720px; margin: 0 auto; }
+.sponsor-reference-logo { width: auto; height: auto; object-fit: contain; }
+.sponsors-powered-art .sponsor-reference-logo { max-width: min(100%, 340px); object-position: center; }
+
+.sponsors-gold-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.sponsors-tier-slot {
+  display: flex;
+  min-height: 170px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #ffdbce;
+  border-radius: 16px;
+  background: #ffede7;
+  transition: transform 150ms cubic-bezier(.2, 0, 0, 1), box-shadow 150ms ease;
+}
+
+.sponsors-tier-art {
+  display: flex;
+  min-height: 104px;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: 1px solid #ffdbce;
+  border-radius: 12px;
+  background: #fff;
+  color: #0b1c30;
+  font: 600 16px/24px 'Space Grotesk', sans-serif;
+  text-align: center;
+}
+
+.sponsors-tier-art > svg { width: 22px; height: 22px; margin-right: 8px; color: #a73a00; }
+.sponsors-tier-slot .sponsors-card-caption > span { color: #5a1c00; font-size: 12px; text-transform: uppercase; }
+.sponsors-tier-slot .sponsors-card-caption > small { color: #a73a00; font-size: 13px; }
+.sponsors-tier-slot.tone-neutral { border-color: #ffdadb; background: #fff; }
+.sponsors-tier-slot.tone-neutral .sponsors-tier-art { border-color: #ffdadb; }
+.sponsors-tier-slot.tone-neutral .sponsors-tier-art > svg { color: #bc0b3b; }
+.sponsors-tier-slot.tone-neutral .sponsors-card-caption > span,
+.sponsors-tier-slot.tone-neutral .sponsors-card-caption > small { color: #bc0b3b; }
+
+.sponsors-silver-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.sponsors-silver-grid .sponsors-tier-slot {
+  min-height: 150px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 24px 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.sponsors-silver-grid .sponsors-tier-slot:hover { background: #ffecec; }
+.sponsors-silver-grid .sponsors-tier-art { min-height: 0; padding: 0; border: 0; background: transparent; }
+.sponsors-silver-grid .sponsors-tier-art > svg { width: 36px; height: 36px; margin: 0; padding: 8px; border-radius: 8px; background: #ffecec; }
+.sponsors-silver-grid .sponsors-card-caption { flex-direction: column; gap: 2px; }
+.sponsors-silver-grid .sponsors-card-caption > span { color: #0b1c30; font-size: 14px; }
+
+.sponsors-community-layout { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 24px; }
+.sponsors-community-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.sponsors-community-slot {
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #85f8c4;
+  border-radius: 16px;
+  background: #e6faf0;
+  color: #003825;
+  text-decoration: none;
+  transition: transform 150ms cubic-bezier(.2, 0, 0, 1), box-shadow 150ms ease;
+}
+
+.sponsors-community-slot > small { color: #006243; font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; }
+.sponsors-community-art {
+  display: flex;
+  width: 100%;
+  min-height: 220px;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border: 1px solid #85f8c4;
+  border-radius: 12px;
+  background: #fff;
+}
+.sponsors-community-slot .sponsor-reference-logo { max-width: min(100%, 190px); max-height: 208px; }
+
+.sponsors-cta-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #004ac6;
+  color: #fff;
+  transition: transform 150ms cubic-bezier(.2, 0, 0, 1), box-shadow 150ms ease;
+}
+
+.sponsors-cta-card header { display: flex; flex-direction: column; gap: 4px; }
+.sponsors-cta-card header > span { color: #eef0ff; font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; text-transform: uppercase; }
+.sponsors-reference-page .sponsors-cta-card h3 { margin: 0; color: #fff; font: 600 22px/30px 'Space Grotesk', sans-serif; letter-spacing: -.25px; }
+.sponsors-reference-page .sponsors-cta-card p { margin: 0; color: #fff; font: 400 13px/20px 'Geist', 'Montserrat', sans-serif; }
+.sponsors-cta-card a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 24px;
+  border-radius: 8px;
+  background: #fff;
+  color: #004ac6;
+  font: 600 14px/20px 'Geist', 'Montserrat', sans-serif;
+  text-decoration: none;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.sponsors-cta-card a:hover { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(11, 28, 48, .16); }
+.sponsors-cta-card a svg { width: 18px; height: 18px; }
+
+@media (min-width: 768px) {
+  .sponsors-ref-container,
+  .sponsors-ref-hero-inner { padding-right: 32px; padding-left: 32px; }
+  .sponsors-ref-purple { display: block; }
+  .sponsors-reference-section { padding-top: 64px; padding-bottom: 64px; }
+}
+
+@media (max-width: 767px) {
+  .sponsors-ref-container,
+  .sponsors-ref-hero-inner { padding-right: 16px; padding-left: 16px; }
+  .sponsors-ref-hero { padding: 40px 0; }
+  .sponsors-ref-geometry { right: -120px; opacity: .5; }
+  .sponsors-reference-page .sponsors-ref-heading h1 { font-size: 28px; line-height: 36px; letter-spacing: -.5px; }
+  .sponsors-reference-page .sponsors-ref-heading p { font-size: 15px; line-height: 24px; }
+  .sponsors-reference-section { padding: 40px 0; }
+  .sponsors-section-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .sponsors-reference-page .sponsors-section-heading > p { text-align: left; }
+  .sponsors-title-card { grid-template-columns: 1fr; padding: 24px; }
+  .sponsors-powered-grid { grid-template-columns: 1fr; }
+  .sponsors-gold-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sponsors-silver-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sponsors-community-layout { grid-template-columns: 1fr; }
+  .sponsors-community-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .sponsors-ref-badge { padding-right: 9px; padding-left: 9px; font-size: 11px; }
+  .sponsors-ref-anchor-links { gap: 6px; }
+  .sponsors-ref-anchor-links a { padding-right: 11px; padding-left: 11px; font-size: 12px; }
+  .sponsors-gold-grid { grid-template-columns: 1fr; }
+  .sponsors-powered-card,
+  .sponsors-title-card,
+  .sponsors-cta-card { padding: 20px; }
+  .sponsors-card-caption { align-items: flex-start; flex-direction: column; gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsors-ref-anchor-links a,
+  .sponsors-title-card,
+  .sponsors-powered-card,
+  .sponsors-tier-slot,
+  .sponsors-community-slot,
+  .sponsors-cta-card,
+  .sponsors-cta-card a { transition: none; }
+}

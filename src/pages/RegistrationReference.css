@@ -1,0 +1,427 @@
+.registration-reference-page {
+  padding-top: 72px;
+  color: #0b1c30;
+  font-family: 'Geist', 'Montserrat', sans-serif;
+}
+
+.registration-reference-hero,
+.registration-reference-main {
+  position: relative;
+  overflow: hidden;
+}
+
+.registration-reference-hero {
+  padding: 48px 0;
+  border-bottom: 1px solid #e2e8f0;
+  background:
+    radial-gradient(circle at 14% 20%, rgba(219, 225, 255, .85) 0%, transparent 44%),
+    radial-gradient(circle at 86% 24%, rgba(234, 221, 255, .72) 0%, transparent 42%),
+    radial-gradient(circle at 52% 85%, rgba(255, 219, 206, .55) 0%, transparent 45%),
+    linear-gradient(135deg, #fff 0%, #f8faff 55%, #fffbf8 100%);
+}
+
+.registration-reference-grid-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, .16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, .16) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.registration-reference-decor,
+.registration-reference-decor-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.registration-reference-shape { position: absolute; border: 1px solid; }
+.registration-reference-circle {
+  top: -48px;
+  left: -48px;
+  width: 224px;
+  height: 224px;
+  border-color: rgba(219, 225, 255, .7);
+  border-radius: 50%;
+  background: rgba(238, 240, 255, .75);
+}
+
+.registration-reference-orange {
+  right: 56px;
+  bottom: -40px;
+  width: 208px;
+  height: 112px;
+  border-color: rgba(255, 219, 206, .7);
+  border-radius: 12px;
+  background: rgba(255, 237, 231, .7);
+  transform: rotate(-6deg);
+}
+
+.registration-reference-purple {
+  display: none;
+  top: 32px;
+  right: 96px;
+  width: 96px;
+  height: 96px;
+  border-color: rgba(234, 221, 255, .7);
+  border-radius: 8px;
+  background: rgba(247, 237, 255, .7);
+  transform: rotate(12deg);
+}
+
+.registration-reference-geometry {
+  position: absolute;
+  top: 16px;
+  right: 32px;
+  width: 280px;
+  height: 220px;
+  opacity: .8;
+}
+
+.registration-reference-hero-inner,
+.registration-reference-content {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding-right: 24px;
+  padding-left: 24px;
+}
+
+.registration-reference-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.registration-reference-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.registration-reference-badge {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border: 1px solid;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(11, 28, 48, .06);
+  font: 500 12px/16px 'Geist', 'Montserrat', sans-serif;
+  white-space: nowrap;
+}
+
+.registration-reference-badge svg { width: 16px; height: 16px; }
+.registration-reference-badge.badge-blue { border-color: #dbe1ff; background: rgba(255,255,255,.95); color: #002a78; }
+.registration-reference-badge.badge-blue svg { color: #004ac6; }
+.registration-reference-badge.badge-green { border-color: #85f8c4; background: rgba(230,250,240,.95); color: #003825; }
+.registration-reference-badge.badge-green svg { color: #006243; }
+.registration-reference-heading { display: flex; max-width: 720px; flex-direction: column; gap: 8px; }
+.registration-reference-page .registration-reference-heading h1 {
+  margin: 0;
+  color: #0b1c30;
+  font: 700 clamp(28px, 3.34vw, 40px)/1.2 'Space Grotesk', sans-serif;
+  letter-spacing: -.75px;
+  text-wrap: balance;
+}
+
+.registration-reference-page .registration-reference-heading p {
+  max-width: 720px;
+  margin: 0;
+  color: #38485d;
+  font: 400 16px/26px 'Geist', 'Montserrat', sans-serif;
+  text-wrap: pretty;
+}
+
+.registration-reference-main { padding: 48px 0; background: #fff; }
+.registration-reference-main-texture { opacity: .4; }
+.registration-reference-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  max-width: 968px;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.registration-progress {
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #f8fafc;
+  box-shadow: 0 1px 2px rgba(11, 28, 48, .06);
+}
+
+.registration-progress ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.registration-progress li { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.registration-step-dot {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background: #fff;
+  color: #38485d;
+  font: 600 14px/20px 'Space Grotesk', sans-serif;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.registration-progress li.active .registration-step-dot { border-color: #004ac6; background: #004ac6; color: #fff; transform: scale(1.04); }
+.registration-progress li.complete .registration-step-dot { border-color: #85f8c4; background: #e6faf0; color: #006243; }
+.registration-step-label { color: #38485d; font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; }
+.registration-progress li.active .registration-step-label { color: #004ac6; }
+.registration-progress li.complete .registration-step-label { color: #006243; }
+
+.registration-reference-card,
+.registration-success-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(11, 28, 48, .06);
+}
+
+.registration-step-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid;
+  border-radius: 12px;
+}
+
+.registration-step-heading.tone-blue { border-color: #dbe1ff; background: #eef0ff; color: #002a78; }
+.registration-step-heading.tone-purple { border-color: #eaddff; background: #f7edff; color: #3f008e; }
+.registration-step-heading.tone-green { border-color: #85f8c4; background: #e6faf0; color: #003825; }
+.registration-step-heading.tone-orange { border-color: #ffdbce; background: #ffede7; color: #5a1c00; }
+.registration-step-heading.tone-coral { border-color: #ffdadb; background: #ffecec; color: #67001b; }
+.registration-step-icon {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #004ac6;
+  color: #fff;
+}
+
+.tone-purple .registration-step-icon { background: #712ae2; }
+.tone-green .registration-step-icon { background: #006243; }
+.tone-orange .registration-step-icon { background: #a73a00; }
+.tone-coral .registration-step-icon { background: #bc0b3b; }
+.registration-step-icon svg { width: 20px; height: 20px; }
+.registration-step-title-wrap { min-width: 0; }
+.registration-reference-page .registration-step-title-wrap h2 { margin: 0; color: inherit; font: 600 22px/30px 'Space Grotesk', sans-serif; letter-spacing: -.25px; }
+
+.registration-reference-page .registration-step-title-wrap p {
+  margin: 0;
+  color: inherit;
+  font: 400 13px/20px 'Geist', 'Montserrat', sans-serif;
+}
+
+.registration-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.registration-fields .field-wide { grid-column: 1 / -1; }
+.registration-field { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.registration-field label { color: #0b1c30; font: 600 14px/20px 'Geist', 'Montserrat', sans-serif; }
+.registration-field input,
+.registration-field select,
+.registration-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #0b1c30;
+  font: 400 15px/24px 'Geist', 'Montserrat', sans-serif;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.registration-field select { appearance: auto; }
+.registration-field textarea { min-height: 96px; resize: vertical; }
+.registration-field input::placeholder,
+.registration-field textarea::placeholder { color: #64748b; opacity: 1; }
+.registration-field input:focus,
+.registration-field select:focus,
+.registration-field textarea:focus { border-color: #004ac6; outline: 0; background: #fff; box-shadow: 0 0 0 1px #004ac6; }
+.registration-field [aria-invalid="true"] { border-color: #bc0b3b; }
+.registration-field [role="alert"],
+.registration-inline-error { color: #9f1239; font: 400 12px/18px 'Geist', 'Montserrat', sans-serif; }
+.registration-inline-error { margin: 0; }
+
+.registration-team-size-options { color: #38485d; font: 400 13px/20px 'Geist', 'Montserrat', sans-serif; }
+.registration-members-panel { display: flex; flex-direction: column; gap: 16px; }
+.registration-members-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #85f8c4;
+  border-radius: 12px;
+  background: #e6faf0;
+  color: #003825;
+}
+
+.registration-members-summary p { margin: 0; color: inherit; font: 400 13px/20px 'Geist', 'Montserrat', sans-serif; }
+.registration-member-count { padding: 4px 12px; border: 1px solid #85f8c4; border-radius: 999px; background: #fff; color: #006243; font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; }
+.registration-member-card { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+.registration-member-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.registration-member-heading h3 { margin: 0; color: #0b1c30; font: 600 18px/26px 'Space Grotesk', sans-serif; }
+.registration-member-required { padding: 4px 8px; border: 1px solid #85f8c4; border-radius: 999px; background: #e6faf0; color: #003825; font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; }
+
+.registration-payment-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 24px; }
+.registration-fee-panel { display: flex; min-width: 0; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+.registration-fee-panel > span { color: #a73a00; font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; text-transform: uppercase; }
+.registration-fee-amount { margin: 0; color: #0b1c30; font: 600 22px/30px 'Space Grotesk', sans-serif; }
+.registration-reference-page .registration-fee-panel p { margin: 0; color: #38485d; font: 400 13px/20px 'Geist', 'Montserrat', sans-serif; }
+.registration-qr-panel { display: flex; min-height: 190px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; border: 1px dashed #cbd5e1; border-radius: 12px; background: #fff; text-align: center; }
+.registration-qr-panel svg { width: 36px; height: 36px; color: #a73a00; }
+.registration-qr-panel strong { color: #0b1c30; font: 600 14px/20px 'Geist', 'Montserrat', sans-serif; }
+.registration-reference-page .registration-qr-panel p { max-width: 260px; margin: 0; color: #38485d; font: 400 13px/20px 'Geist', 'Montserrat', sans-serif; }
+.registration-payment-fields { display: flex; min-width: 0; flex-direction: column; gap: 16px; }
+
+.registration-review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+.registration-review-item { min-width: 0; }
+.registration-review-item.review-wide { grid-column: 1 / -1; }
+.registration-review-label { margin: 0 0 4px; color: #38485d; font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; text-transform: uppercase; }
+.registration-review-value { margin: 0; color: #0b1c30; font: 400 15px/24px 'Geist', 'Montserrat', sans-serif; overflow-wrap: anywhere; }
+.registration-review-value.strong { font: 600 18px/26px 'Space Grotesk', sans-serif; }
+.registration-confirmations { display: flex; flex-direction: column; gap: 12px; }
+.registration-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #0b1c30;
+  font: 400 15px/24px 'Geist', 'Montserrat', sans-serif;
+  cursor: pointer;
+}
+
+.registration-confirmation input { width: 16px; height: 16px; flex: 0 0 auto; margin: 4px 0 0; accent-color: #004ac6; }
+.registration-confirmation [data-field] { display: flex; flex-direction: column; gap: 4px; }
+.registration-form-error { display: flex; align-items: flex-start; gap: 8px; padding: 16px; border: 1px solid #ffdadb; border-radius: 8px; background: #ffecec; color: #67001b; font: 400 13px/20px 'Geist', 'Montserrat', sans-serif; }
+.registration-form-error svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.registration-api-error { margin: 0; padding: 16px; border: 1px solid #ffdadb; border-radius: 8px; background: #ffecec; color: #67001b; font: 400 13px/20px 'Geist', 'Montserrat', sans-serif; }
+
+.registration-form-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+.registration-form-actions .actions-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.registration-form-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 24px;
+  border: 1px solid #004ac6;
+  border-radius: 8px;
+  background: #004ac6;
+  color: #fff;
+  cursor: pointer;
+  font: 600 14px/20px 'Geist', 'Montserrat', sans-serif;
+  box-shadow: 0 1px 2px rgba(11, 28, 48, .08);
+  transition: transform 150ms cubic-bezier(.2, 0, 0, 1), background-color 150ms ease, border-color 150ms ease;
+}
+
+.registration-form-button:hover:not(:disabled) { transform: translateY(-2px); background: #2563eb; border-color: #2563eb; }
+.registration-form-button:active:not(:disabled) { transform: translateY(0); }
+.registration-form-button:disabled { cursor: wait; opacity: .7; }
+.registration-form-button svg { width: 18px; height: 18px; }
+.registration-form-button.button-secondary { border-color: #e2e8f0; background: #fff; color: #0b1c30; box-shadow: none; }
+.registration-form-button.button-secondary:hover:not(:disabled) { border-color: #cbd5e1; background: #f8fafc; }
+.registration-form-button.button-success { border-color: #006243; background: #006243; }
+.registration-form-button.button-success:hover:not(:disabled) { border-color: #004e36; background: #004e36; }
+.registration-page-spinner { animation: registration-page-spin .8s linear infinite; }
+
+.registration-success-card { align-items: stretch; padding: 32px; border-color: #85f8c4; background: #e6faf0; text-align: center; }
+.registration-success-icon { display: flex; width: 64px; height: 64px; align-items: center; justify-content: center; align-self: center; border-radius: 50%; background: #006243; color: #fff; }
+.registration-success-icon svg { width: 32px; height: 32px; }
+.registration-success-eyebrow { color: #006243; font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; text-transform: uppercase; }
+.registration-reference-page .registration-success-card h2 { margin: 0; color: #003825; font: 700 30px/38px 'Space Grotesk', sans-serif; letter-spacing: -.5px; }
+.registration-reference-page .registration-success-card > p { max-width: 600px; align-self: center; margin: 0; color: #003825; font: 400 15px/24px 'Geist', 'Montserrat', sans-serif; }
+.registration-success-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px; border: 1px solid #85f8c4; border-radius: 12px; background: #fff; text-align: left; }
+.registration-success-summary > div { min-width: 0; }
+.registration-success-label { margin: 0 0 4px; color: #38485d; font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; text-transform: uppercase; }
+.registration-success-value { margin: 0; color: #0b1c30; font: 600 18px/26px 'Space Grotesk', sans-serif; overflow-wrap: anywhere; }
+.registration-success-value.registration-id { color: #004ac6; font-size: 22px; }
+.registration-success-status { color: #a73a00; }
+.registration-success-actions { display: flex; justify-content: center; }
+
+.registration-reference-page a:focus-visible,
+.registration-reference-page button:focus-visible,
+.registration-reference-page input:focus-visible,
+.registration-reference-page select:focus-visible,
+.registration-reference-page textarea:focus-visible { outline: 2px solid #004ac6; outline-offset: 3px; }
+
+@keyframes registration-page-spin { to { transform: rotate(360deg); } }
+
+@media (min-width: 768px) {
+  .registration-reference-hero-inner,
+  .registration-reference-content { padding-right: 32px; padding-left: 32px; }
+  .registration-reference-purple { display: block; }
+  .registration-reference-main { padding-top: 64px; padding-bottom: 64px; }
+  .registration-progress { padding: 24px; }
+}
+
+@media (max-width: 767px) {
+  .registration-reference-hero { padding: 40px 0; }
+  .registration-reference-hero-inner,
+  .registration-reference-content { padding-right: 16px; padding-left: 16px; }
+  .registration-reference-geometry { right: -120px; opacity: .5; }
+  .registration-reference-page .registration-reference-heading h1 { font-size: 28px; line-height: 36px; letter-spacing: -.5px; }
+  .registration-reference-page .registration-reference-heading p { font-size: 15px; line-height: 24px; }
+  .registration-reference-main { padding: 40px 0; }
+  .registration-progress { padding: 12px 8px; }
+  .registration-progress ol { gap: 0; }
+  .registration-step-dot { width: 32px; height: 32px; }
+  .registration-step-label { font-size: 10px; line-height: 14px; }
+  .registration-reference-card,
+  .registration-success-card { padding: 20px; border-radius: 14px; }
+  .registration-step-heading { gap: 12px; padding: 12px; }
+  .registration-step-heading .registration-step-title-wrap h2 { font-size: 20px; line-height: 28px; }
+  .registration-payment-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .registration-reference-badge { padding-right: 9px; padding-left: 9px; font-size: 11px; }
+  .registration-fields,
+  .registration-review-grid,
+  .registration-success-summary { grid-template-columns: minmax(0, 1fr); }
+  .registration-fields .field-wide,
+  .registration-review-item.review-wide { grid-column: auto; }
+  .registration-member-card,
+  .registration-review-grid { padding: 16px; }
+  .registration-form-actions { align-items: stretch; flex-wrap: wrap; }
+  .registration-form-actions .actions-right { width: 100%; }
+  .registration-form-actions button { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registration-step-dot,
+  .registration-field input,
+  .registration-field select,
+  .registration-field textarea,
+  .registration-form-button { transition: none; }
+  .registration-page-spinner { animation-duration: 1.6s; }
+}

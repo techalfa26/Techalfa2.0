@@ -1,163 +1,564 @@
-import { useCallback, useEffect, useState } from 'react'
-import { Download, Search, X } from 'lucide-react'
-import { api } from '../utils/api'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { onAuthStateChanged, signOut } from 'firebase/auth'
+import { get, onValue, ref, update } from 'firebase/database'
+import { useNavigate } from 'react-router-dom'
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  CircleX,
+  ClipboardList,
+  Clock3,
+  CreditCard,
+  Download,
+  LayoutDashboard,
+  LoaderCircle,
+  LogOut,
+  MapPin,
+  Menu,
+  RefreshCw,
+  Search,
+  ShieldCheck,
+  TrendingUp,
+  UserRound,
+  UsersRound,
+  X,
+} from 'lucide-react'
+import { auth, database, isAuthorizedAdmin } from '../firebase'
+import { EDITION, FEST_NAME, HACKATHON_DURATION_LABEL, HACKATHON_FEE, VENUE_DISPLAY } from '../config/event'
+import './AdminReference.css'
 
-const storageKey = 'techalfa-admin-api-key'
-const labels = { pending:'Pending', verified:'Verified', rejected:'Rejected' }
+const labels = { pending: 'Pending Verification', verified: 'Verified', rejected: 'Rejected' }
+const paymentStates = [
+  { key: 'pending', label: 'Pending Verification', color: '#A73A00', icon: Clock3 },
+  { key: 'verified', label: 'Verified', color: '#006243', icon: CheckCircle2 },
+  { key: 'rejected', label: 'Rejected', color: '#BC0B3B', icon: CircleX },
+]
+const sidebarItems = [
+  { label: 'Dashboard', href: '#dashboard-top', icon: LayoutDashboard },
+  { label: 'Registrations', href: '#registrations', icon: ClipboardList },
+  { label: 'Team Details', href: '#team-details', icon: UsersRound },
+  { label: 'Payment Status', href: '#payment-status', icon: CreditCard },
+  { label: 'Admin Session', href: '#admin-session', icon: UserRound },
+]
 
-function getSummary(registration,track) {
+function getSummary(registration) {
   return {
-    id:registration.registrationId,
-    name:track==='envision'?registration.teamName:registration.name,
-    college:track==='envision'?registration.leader?.college:registration.college,
-    utr:registration.transactionId,
-    status:registration.paymentStatus,
-    createdAt:registration.createdAt,
+    id: registration.registrationId,
+    name: registration.teamName,
+    college: registration.leader?.college || '—',
+    leader: registration.leader?.name || '—',
+    teamSize: registration.teamSize || 1,
+    utr: registration.transactionId || '—',
+    status: registration.paymentStatus,
+    createdAt: registration.createdAt,
   }
 }
 
+function formatDate(value, options = { day: '2-digit', month: 'short', year: 'numeric' }) {
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString('en-IN', options)
+}
+
+function RegistrationDonut({ summary }) {
+  const total = Number(summary.total) || 0
+  const radius = 46
+  const circumference = 2 * Math.PI * radius
+  const segments = paymentStates.map((item, index) => {
+    const length = total ? circumference * (Number(summary[item.key]) || 0) / total : 0
+    const offset = paymentStates.slice(0, index).reduce(
+      (sum, previous) => sum + circumference * (Number(summary[previous.key]) || 0) / Math.max(total, 1),
+      0,
+    )
+    return { item, length, offset }
+  })
+
+  return (
+    <div className="admin-reference-donut-wrap">
+      <svg className="admin-reference-donut" viewBox="0 0 120 120" role="img" aria-label={`${total} registrations by payment status`}>
+        <circle className="admin-reference-donut-track" cx="60" cy="60" r={radius} />
+        {segments.map(({ item, length, offset }) => {
+          return (
+            <circle
+              key={item.key}
+              className="admin-reference-donut-segment"
+              cx="60"
+              cy="60"
+              r={radius}
+              stroke={item.color}
+              strokeDasharray={`${length} ${circumference}`}
+              strokeDashoffset={-offset}
+            />
+          )
+        })}
+      </svg>
+      <div className="admin-reference-donut-center">
+        <strong>{total.toLocaleString('en-IN')}</strong>
+        <span>Teams</span>
+      </div>
+    </div>
+  )
+}
+
 export default function Admin() {
-  const [key,setKey] = useState(()=>sessionStorage.getItem(storageKey)||'')
-  const [inputKey,setInputKey] = useState('')
-  const [track,setTrack] = useState('envision')
-  const [status,setStatus] = useState('')
-  const [search,setSearch] = useState('')
-  const [rows,setRows] = useState([])
-  const [total,setTotal] = useState(0)
-  const [page,setPage] = useState(1)
-  const [stats,setStats] = useState(null)
-  const [selected,setSelected] = useState(null)
-  const [error,setError] = useState('')
-  const [loading,setLoading] = useState(false)
+  const navigate = useNavigate()
+  const [authorized, setAuthorized] = useState(false)
+  const [status, setStatus] = useState('')
+  const [search, setSearch] = useState('')
+  const [allRows, setAllRows] = useState([])
+  const [page, setPage] = useState(1)
+  const [selected, setSelected] = useState(null)
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  const selectRegistration = registration => {
+    setSelected(registration)
+  }
+
+  const closeRegistrationDetails = () => {
+    setSelected(null)
+  }
 
   const load = useCallback(async () => {
-    if (!key) return
     setLoading(true)
     setError('')
     try {
-      const query = new URLSearchParams({ page:String(page), limit:'100' })
-      if (search.trim()) query.set('search',search.trim())
-      if (status) query.set('status',status)
-      const [list,summary] = await Promise.all([
-        api.get(`/api/admin/registrations${track==='workshop'?'/workshops':''}?${query}`,{headers:{'x-admin-api-key':key}}),
-        api.get('/api/admin/registrations/stats',{headers:{'x-admin-api-key':key}}),
-      ])
-      setRows(list.registrations)
-      setTotal(list.total)
-      setStats(summary)
+      const snapshot = await get(ref(database, 'registrations'))
+      setAllRows(Object.values(snapshot.val() || {}).sort((a, b) => b.createdAt - a.createdAt))
     } catch (requestError) {
-      if (requestError.status === 401 || requestError.status === 403) {
-        sessionStorage.removeItem(storageKey)
-        setKey('')
-        setError('That API key was not accepted. Check it and try again.')
-      } else setError(requestError.message)
+      setError(requestError.message || 'Unable to load registrations.')
     } finally {
       setLoading(false)
     }
-  },[key,track,status,search,page])
+  }, [])
 
-  useEffect(()=>{
-    const timer=setTimeout(()=>load(),250)
-    return()=>clearTimeout(timer)
-  },[load])
+  useEffect(() => {
+    let active = true
+    let unsubscribeRegistrations
+    const unsubscribeAuth = onAuthStateChanged(auth, async user => {
+      if (!user) {
+        navigate('/admin/login', { replace: true })
+        return
+      }
+      try {
+        if (!(await isAuthorizedAdmin(user))) {
+          navigate('/admin/login', { replace: true })
+          return
+        }
+        if (!active) return
+        setAuthorized(true)
+        unsubscribeRegistrations = onValue(ref(database, 'registrations'), snapshot => {
+          const records = Object.values(snapshot.val() || {})
+          records.sort((a, b) => Number(b.createdAt) - Number(a.createdAt))
+          setAllRows(records)
+          setLoading(false)
+          setError('')
+        }, databaseError => {
+          setError(databaseError.message || 'Unable to load registrations.')
+          setLoading(false)
+        })
+      } catch (authError) {
+        if (!active) return
+        setError(authError.message || 'Unable to verify admin access.')
+        setLoading(false)
+      }
+    })
+    return () => {
+      active = false
+      unsubscribeAuth()
+      unsubscribeRegistrations?.()
+    }
+  }, [navigate])
 
-  useEffect(()=>{
+  useEffect(() => {
     if (!selected) return undefined
-    const previousFocus=document.activeElement
-    const drawer=document.querySelector('.registration-drawer')
-    const focusable=drawer?.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled])') || []
+    const previousFocus = document.activeElement
+    const drawer = document.querySelector('.admin-reference-drawer')
+    const focusable = drawer?.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled])') || []
     focusable[0]?.focus()
-    const onKeyDown=event=>{
-      if(event.key==='Escape'){
+    const onKeyDown = event => {
+      if (event.key === 'Escape') {
         setSelected(null)
         return
       }
-      if(event.key!=='Tab'||!focusable.length)return
-      const first=focusable[0]
-      const last=focusable[focusable.length-1]
-      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
-      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+      if (event.key !== 'Tab' || !focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
-    document.addEventListener('keydown',onKeyDown)
-    return()=>{
-      document.removeEventListener('keydown',onKeyDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
       previousFocus?.focus?.()
     }
-  },[selected])
+  }, [selected])
 
-  const login = async event => {
-    event.preventDefault()
-    if (!inputKey.trim()) {
-      setError('Enter the organizer API key.')
-      return
-    }
-    sessionStorage.setItem(storageKey,inputKey.trim())
-    setKey(inputKey.trim())
-    setInputKey('')
-  }
-
-  const updateStatus = async (registration,statusValue) => {
+  const updateStatus = async (registration, statusValue) => {
     try {
-      await api.patch(`/api/admin/registrations${track==='workshop'?'/workshops':''}/${encodeURIComponent(registration.registrationId)}/payment-status`,{paymentStatus:statusValue},{headers:{'x-admin-api-key':key}})
-      await load()
-      setSelected(current=>current?.registrationId===registration.registrationId?{...current,paymentStatus:statusValue}:current)
+      await update(ref(database, `registrations/${registration.registrationId}`), { paymentStatus: statusValue })
+      setSelected(current => current?.registrationId === registration.registrationId
+        ? { ...current, paymentStatus: statusValue }
+        : current)
     } catch (requestError) {
-      setError(requestError.message)
+      setError(requestError.message || 'Unable to update payment status.')
     }
   }
 
-  const exportCsv = async () => {
+  const exportCsv = () => {
+    const escape = value => {
+      const text = String(value ?? '')
+      const safeText = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text
+      return `"${safeText.replaceAll('"', '""')}"`
+    }
+    const fields = ['registrationId', 'teamName', 'teamSize', 'leaderName', 'leaderEmail', 'leaderPhone', 'utrNumber', 'paymentStatus', 'createdAt']
+    const records = filteredRows.map(registration => {
+      const createdAt = new Date(registration.createdAt)
+      return [
+        registration.registrationId, registration.teamName, registration.teamSize,
+        registration.leader?.name, registration.leader?.email, registration.leader?.phone,
+        registration.transactionId, labels[registration.paymentStatus] || registration.paymentStatus,
+        Number.isNaN(createdAt.getTime()) ? '' : createdAt.toISOString(),
+      ]
+    })
+    const csv = [fields, ...records].map(row => row.map(escape).join(',')).join('\r\n')
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = 'techalfa-registrations.csv'
+    anchor.click()
+    URL.revokeObjectURL(url)
+  }
+
+  const logout = async () => {
     try {
-      const file = await api.get(`/api/admin/registrations${track==='workshop'?'/workshops':''}/export.csv`,{headers:{'x-admin-api-key':key},responseType:'blob'})
-      const url = URL.createObjectURL(file)
-      const anchor = document.createElement('a')
-      anchor.href = url
-      anchor.download = `${track}-registrations.csv`
-      anchor.click()
-      URL.revokeObjectURL(url)
-    } catch (requestError) {
-      setError(requestError.message)
+      await signOut(auth)
+      navigate('/admin/login', { replace: true })
+    } catch (signOutError) {
+      setError(signOutError.message || 'Unable to sign out.')
     }
   }
 
-  const logout = () => {
-    sessionStorage.removeItem(storageKey)
-    setKey('')
-    setRows([])
-    setStats(null)
+  const filteredRows = allRows.filter(registration => {
+    if (status && registration.paymentStatus !== status) return false
+    const term = search.trim().toLowerCase()
+    if (!term) return true
+    return [
+      registration.registrationId, registration.teamName, registration.leader?.name,
+      registration.leader?.email, registration.leader?.college, registration.transactionId,
+    ].some(value => String(value || '').toLowerCase().includes(term))
+  })
+  const total = filteredRows.length
+  const rows = filteredRows.slice((page - 1) * 100, page * 100)
+  const stats = useMemo(() => allRows.reduce((summary, registration) => {
+    summary.total += 1
+    if (summary[registration.paymentStatus] !== undefined) summary[registration.paymentStatus] += 1
+    if (registration.paymentStatus !== 'rejected') summary.revenueEstimate += HACKATHON_FEE
+    return summary
+  }, { total: 0, pending: 0, verified: 0, rejected: 0, revenueEstimate: 0 }), [allRows])
+  const activity = useMemo(() => {
+    const grouped = new Map()
+    allRows.forEach(registration => {
+      const timestamp = new Date(registration.createdAt)
+      if (Number.isNaN(timestamp.getTime())) return
+      const dateKey = timestamp.toISOString().slice(0, 10)
+      grouped.set(dateKey, (grouped.get(dateKey) || 0) + 1)
+    })
+    return [...grouped.entries()]
+      .sort(([first], [second]) => first.localeCompare(second))
+      .slice(-7)
+      .map(([date, count]) => ({
+        date,
+        label: formatDate(`${date}T12:00:00`, { day: '2-digit', month: 'short' }),
+        count,
+      }))
+  }, [allRows])
+
+  const summary = stats
+  const activityMax = Math.max(1, ...activity.map(item => item.count))
+  const numberOfPages = Math.max(1, Math.ceil(total / 100))
+
+  if (!authorized) {
+    return (
+      <section className="admin-reference-auth">
+        <div className="admin-reference-grid-texture" aria-hidden="true" />
+        <div className="admin-reference-auth-card" role="status" aria-live="polite">
+          <div className="admin-reference-auth-icon"><ShieldCheck aria-hidden="true" /></div>
+          <span className="admin-reference-eyebrow">Verifying Organizer Access</span>
+          <h1>{error ? 'Dashboard Unavailable' : 'Checking Credentials'}</h1>
+          <p>{error || 'Confirming your Firebase account before loading dashboard data.'}</p>
+          {error ? (
+            <div className="admin-reference-auth-actions">
+              <button className="admin-reference-button" type="button" onClick={() => navigate('/admin/login', { replace: true })}>Return to admin login</button>
+            </div>
+          ) : <LoaderCircle className="admin-reference-spinner auth-loading-spinner" aria-hidden="true" />}
+        </div>
+      </section>
+    )
   }
 
-  if (!key) return <section className="utility-page admin-page">
-    <header className="utility-heading"><span className="eyebrow-cosmic">ORGANIZER ACCESS</span><h1>ADMIN <em>PORTAL</em></h1></header>
-    <form className="utility-card admin-login" onSubmit={login}>
-      <label htmlFor="admin-api-key">API key</label>
-      <input id="admin-api-key" type="password" autoComplete="current-password" value={inputKey} onChange={event=>setInputKey(event.target.value)}/>
-      <p>The key is held in this tab’s session storage and is cleared when you sign out or close the tab.</p>
-      {error&&<p className="utility-error" role="alert">{error}</p>}
-      <button className="gold-button">CONTINUE</button>
-    </form>
-  </section>
+  const statCards = [
+    { label: 'Total Registrations', value: summary.total, note: 'All registered hackathon teams', tone: 'blue', icon: ClipboardList },
+    { label: 'Pending Payments', value: summary.pending, note: 'Awaiting organizer verification', tone: 'orange', icon: Clock3 },
+    { label: 'Verified Payments', value: summary.verified, note: 'Payment records confirmed', tone: 'green', icon: CheckCircle2 },
+    { label: 'Revenue Estimate', value: `₹${Number(summary.revenueEstimate || 0).toLocaleString('en-IN')}`, note: `At ₹${HACKATHON_FEE.toLocaleString('en-IN')} per team, excludes rejected`, tone: 'purple', icon: TrendingUp },
+  ]
 
-  const summary = stats?.[track] || { total:0,pending:0,verified:0,rejected:0,revenueEstimate:0 }
-  return <section className="utility-page admin-page">
-    <header className="utility-heading admin-heading"><div><span className="eyebrow-cosmic">ORGANIZER ACCESS</span><h1>REGISTRATION <em>DESK</em></h1></div><button className="outline-button" onClick={logout}>SIGN OUT</button></header>
-    <div className="admin-tabs" role="tablist" aria-label="Registration type">{[['envision','ENVISION'],['workshop','WORKSHOP']].map(([value,label])=><button role="tab" aria-selected={track===value} className={track===value?'active':''} key={value} onClick={()=>{setTrack(value);setPage(1)}}>{label}</button>)}</div>
-    <div className="admin-stats">{[['TOTAL',summary.total],['PENDING',summary.pending],['VERIFIED',summary.verified],['REJECTED',summary.rejected],['REVENUE ESTIMATE',`₹${summary.revenueEstimate.toLocaleString('en-IN')}`]].map(([label,value])=><article className="utility-card" key={label}><span>{label}</span><strong>{value}</strong></article>)}</div>
-    <div className="admin-toolbar utility-card"><form onSubmit={event=>{event.preventDefault();load()}}><Search size={17}/><input aria-label="Search registrations" placeholder="Search ID, name, college or UTR" value={search} onChange={event=>{setSearch(event.target.value);setPage(1)}}/><button className="outline-button">SEARCH</button></form><select aria-label="Filter by payment status" value={status} onChange={event=>{setStatus(event.target.value);setPage(1)}}><option value="">All statuses</option>{Object.entries(labels).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select><button className="gold-button" onClick={exportCsv}><Download size={16}/> EXPORT CSV</button></div>
-    {error&&<p className="utility-error" role="alert">{error}</p>}
-    <div className="admin-table-wrap utility-card"><table><thead><tr><th>ID</th><th>{track==='envision'?'Team':'Participant'}</th><th>College</th><th>UTR</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody>
-      {loading&&<tr><td colSpan="7">Loading registrations…</td></tr>}
-      {!loading&&!rows.length&&<tr><td colSpan="7">No registrations match this search.</td></tr>}
-      {!loading&&rows.map(registration=>{const row=getSummary(registration,track);return <tr key={registration.registrationId}>
-        <td><button className="table-link" onClick={()=>setSelected(registration)}>{row.id}</button></td><td>{row.name}</td><td>{row.college}</td><td>{row.utr}</td><td><span className={`status-badge ${row.status}`}>{labels[row.status]||row.status}</span></td><td>{new Date(row.createdAt).toLocaleDateString('en-IN')}</td>
-        <td><button className="table-action" onClick={()=>setSelected(registration)}>DETAILS</button><button className="table-action" disabled={row.status==='verified'} onClick={()=>updateStatus(registration,'verified')}>VERIFY</button><button className="table-action reject" disabled={row.status==='rejected'} onClick={()=>updateStatus(registration,'rejected')}>REJECT</button></td>
-      </tr>})}
-    </tbody></table></div>
-    <div className="admin-pagination"><span>{total} registrations · page {page} of {Math.max(1,Math.ceil(total/100))}</span><div><button className="outline-button" disabled={page<=1||loading} onClick={()=>setPage(value=>Math.max(1,value-1))}>PREVIOUS</button><button className="outline-button" disabled={page>=Math.ceil(total/100)||loading} onClick={()=>setPage(value=>value+1)}>NEXT</button></div></div>
-    {selected&&<div className="drawer-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setSelected(null)}}><aside className="registration-drawer" role="dialog" aria-modal="true" aria-labelledby="registration-drawer-title"><header><div><span className="eyebrow-cosmic">REGISTRATION DETAILS</span><h2 id="registration-drawer-title">{selected.registrationId}</h2></div><button aria-label="Close details" onClick={()=>setSelected(null)}><X/></button></header><dl>
-      {Object.entries(selected).filter(([field,value])=>!['_id','__v','versionKey'].includes(field)&&typeof value!=='object'&&value!==undefined).map(([field,value])=><div key={field}><dt>{field.replace(/[A-Z]/g,letter=>` ${letter}`).replace(/^./,letter=>letter.toUpperCase())}</dt><dd>{field==='createdAt'?new Date(value).toLocaleString('en-IN'):String(value)}</dd></div>)}
-      {selected.leader&&Object.entries(selected.leader).map(([field,value])=><div key={`leader-${field}`}><dt>Leader {field}</dt><dd>{String(value)}</dd></div>)}
-      {selected.members?.map((member,index)=><div key={`member-${index}`}><dt>Member {index+2}</dt><dd>{member.name} · {member.email} · {member.phone}</dd></div>)}
-    </dl><div className="drawer-actions"><button className="gold-button" onClick={()=>updateStatus(selected,'verified')}>VERIFY PAYMENT</button><button className="outline-button" onClick={()=>updateStatus(selected,'rejected')}>REJECT PAYMENT</button></div></aside></div>}
-  </section>
+  return (
+    <div className="admin-reference-page">
+      <aside className="admin-reference-sidebar">
+        <div className="admin-reference-sidebar-top">
+          <a className="admin-reference-brand" href="#dashboard-top">
+            <img src="/techalfa-logo.webp" alt="" width="34" height="34" />
+            <span><strong>{FEST_NAME.toUpperCase()}</strong><small>{EDITION}</small></span>
+          </a>
+          <nav aria-label="Dashboard Navigation">
+            {sidebarItems.map(({ label, href, icon: Icon }, index) => (
+              <a className={index === 0 ? 'active' : ''} href={href} key={href} onClick={() => setMobileMenuOpen(false)}>
+                <Icon aria-hidden="true" /><span>{label}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+        <div className="admin-reference-event-status">
+          <span>Event Status</span>
+          <strong>{HACKATHON_DURATION_LABEL} National Hackathon</strong>
+          <small>{VENUE_DISPLAY}</small>
+        </div>
+      </aside>
+
+      <div className="admin-reference-main" id="dashboard-top">
+        <header className="admin-reference-mobilebar">
+          <a className="admin-reference-brand" href="#dashboard-top">
+            <img src="/techalfa-logo.webp" alt="" width="30" height="30" />
+            <span><strong>{FEST_NAME.toUpperCase()}</strong></span>
+          </a>
+          <button
+            className="admin-reference-menu-button"
+            type="button"
+            aria-label={mobileMenuOpen ? 'Close dashboard menu' : 'Open dashboard menu'}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen(open => !open)}
+          >
+            {mobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
+          {mobileMenuOpen && (
+            <nav className="admin-reference-mobile-menu" aria-label="Mobile Dashboard Navigation">
+              {sidebarItems.map(({ label, href, icon: Icon }) => (
+                <a href={href} key={href} onClick={() => setMobileMenuOpen(false)}>
+                  <Icon aria-hidden="true" /><span>{label}</span>
+                </a>
+              ))}
+              <button type="button" onClick={logout}><LogOut aria-hidden="true" />Sign out</button>
+            </nav>
+          )}
+        </header>
+
+        <section className="admin-reference-hero">
+          <div className="admin-reference-grid-texture" aria-hidden="true" />
+          <div className="admin-reference-hero-inner">
+            <div>
+              <span className="admin-reference-badge"><ShieldCheck aria-hidden="true" />Admin Portal · {EDITION}</span>
+              <h1>Admin Dashboard</h1>
+              <p>Monitor live team registrations, payment verification, and event records for {FEST_NAME}.</p>
+            </div>
+            <div className="admin-reference-hero-actions">
+              <button className="admin-reference-button button-secondary" type="button" onClick={load} disabled={loading}>
+                {loading ? <LoaderCircle className="admin-reference-spinner" aria-hidden="true" /> : <RefreshCw aria-hidden="true" />}
+                Refresh Data
+              </button>
+              <a className="admin-reference-button" href="#registrations">
+                View Registrations<ArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <div className="admin-reference-content">
+          <section className="admin-reference-stats" aria-label="Registration Overview">
+            {statCards.map(({ label, value, note, tone, icon: Icon }) => (
+              <article className={`admin-reference-stat tone-${tone}`} key={label}>
+                <div className="admin-reference-stat-top">
+                  <span>{label}</span>
+                  <span className="admin-reference-stat-icon"><Icon aria-hidden="true" /></span>
+                </div>
+                <div>
+                  <strong>{value}</strong>
+                  <p>{note}</p>
+                </div>
+              </article>
+            ))}
+          </section>
+
+          <section className="admin-reference-panel admin-reference-registration-panel" id="team-details">
+            <header className="admin-reference-panel-heading">
+              <div className="admin-reference-heading-icon tone-blue"><UsersRound aria-hidden="true" /></div>
+              <div>
+                <h2>Team Information &amp; Registrations</h2>
+                <p>Live registration records and team rosters from the registration service.</p>
+              </div>
+              <span className="admin-reference-count-badge">{total.toLocaleString('en-IN')} Records</span>
+            </header>
+
+            <div className="admin-reference-toolbar" id="registrations">
+              <form onSubmit={event => { event.preventDefault(); load() }}>
+                <Search aria-hidden="true" />
+                <input
+                  aria-label="Search registrations"
+                  placeholder="Search ID, team, college, leader or UTR"
+                  value={search}
+                  onChange={event => { setSearch(event.target.value); setPage(1) }}
+                />
+                <button className="admin-reference-button button-secondary" type="submit">Search</button>
+              </form>
+              <select aria-label="Filter by payment status" value={status} onChange={event => { setStatus(event.target.value); setPage(1) }}>
+                <option value="">All payment statuses</option>
+                {Object.entries(labels).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+              </select>
+              <button className="admin-reference-button button-secondary" type="button" onClick={exportCsv}>
+                <Download aria-hidden="true" />Export CSV
+              </button>
+            </div>
+            {error && <p className="admin-reference-error" role="alert">{error}</p>}
+
+            <div className="admin-reference-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Team</th><th>College / University</th><th>Team Leader</th><th>Team Size</th><th>UTR Number</th><th>Payment</th><th>Submitted</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {loading && <tr><td className="admin-reference-table-message" colSpan="9">Loading registration records…</td></tr>}
+                  {!loading && !rows.length && <tr><td className="admin-reference-table-message" colSpan="9">No registrations match this search.</td></tr>}
+                  {!loading && rows.map(registration => {
+                    const row = getSummary(registration)
+                    return (
+                      <tr key={registration.registrationId}>
+                        <td><button className="admin-reference-table-link" type="button" onClick={() => selectRegistration(registration)}>{row.id}</button></td>
+                        <td>{row.name}</td>
+                        <td>{row.college}</td>
+                        <td>{row.leader}</td>
+                        <td>{row.teamSize}</td>
+                        <td>{row.utr}</td>
+                        <td><span className={`admin-reference-status status-${row.status}`}>{labels[row.status] || row.status}</span></td>
+                        <td>{formatDate(row.createdAt)}</td>
+                        <td className="admin-reference-row-actions">
+                          <button type="button" onClick={() => selectRegistration(registration)}>Details</button>
+                          <button type="button" disabled={row.status === 'verified'} onClick={() => updateStatus(registration, 'verified')}>Verify</button>
+                          <button className="reject-action" type="button" disabled={row.status === 'rejected'} onClick={() => updateStatus(registration, 'rejected')}>Reject</button>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <div className="admin-reference-pagination">
+              <span>{total.toLocaleString('en-IN')} registrations · page {page} of {numberOfPages}</span>
+              <div>
+                <button type="button" disabled={page <= 1 || loading} onClick={() => setPage(current => Math.max(1, current - 1))}>Previous</button>
+                <button type="button" disabled={page >= numberOfPages || loading} onClick={() => setPage(current => current + 1)}>Next</button>
+              </div>
+            </div>
+          </section>
+
+          <div className="admin-reference-bottom-grid">
+            <section className="admin-reference-panel admin-reference-chart-panel" id="payment-status">
+              <header className="admin-reference-panel-heading">
+                <div className="admin-reference-heading-icon tone-purple"><CreditCard aria-hidden="true" /></div>
+                <div><h2>Payment Status</h2><p>Real payment review totals from the backend.</p></div>
+              </header>
+              <div className="admin-reference-payment-chart">
+                <RegistrationDonut summary={summary} />
+                <ul>
+                  {paymentStates.map(({ key: stateKey, label, color, icon: Icon }) => (
+                    <li key={stateKey}>
+                      <span className="admin-reference-chart-label"><Icon aria-hidden="true" style={{ color }} />{label}</span>
+                      <strong>{Number(summary[stateKey] || 0).toLocaleString('en-IN')}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="admin-reference-chart-footnote">Revenue estimate: ₹{Number(summary.revenueEstimate || 0).toLocaleString('en-IN')} at ₹{HACKATHON_FEE.toLocaleString('en-IN')} per team, excluding rejected payments.</p>
+            </section>
+
+            <section className="admin-reference-panel admin-reference-activity-panel">
+              <header className="admin-reference-panel-heading">
+                <div className="admin-reference-heading-icon tone-green"><TrendingUp aria-hidden="true" /></div>
+                <div><h2>Registration Activity</h2><p>Counts by date for the latest records shown above.</p></div>
+              </header>
+              {activity.length ? (
+                <div className="admin-reference-activity-chart" role="img" aria-label="Registration counts by submission date">
+                  {activity.map(item => (
+                    <div className="admin-reference-activity-item" key={item.date}>
+                      <span>{item.count}</span>
+                      <div className="admin-reference-activity-bar"><i style={{ height: `${Math.max(8, item.count / activityMax * 100)}%` }} /></div>
+                      <small>{item.label}</small>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="admin-reference-empty-chart">Activity will appear when registration records are available.</p>
+              )}
+              <div className="admin-reference-dashboard-foot">
+                <span><MapPin aria-hidden="true" />{VENUE_DISPLAY}</span>
+                <span><ShieldCheck aria-hidden="true" />Organizer session verified</span>
+              </div>
+            </section>
+          </div>
+
+          <section className="admin-reference-session" id="admin-session">
+            <div>
+              <p>ORGANIZER ACCESS</p>
+              <strong>Authenticated admin session</strong>
+              <span>{HACKATHON_DURATION_LABEL} National Hackathon · {EDITION}</span>
+            </div>
+            <button type="button" onClick={logout}><LogOut aria-hidden="true" />Sign Out</button>
+          </section>
+        </div>
+      </div>
+
+      {selected && (
+        <div className="admin-reference-drawer-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) closeRegistrationDetails() }}>
+          <aside className="admin-reference-drawer" role="dialog" aria-modal="true" aria-labelledby="admin-registration-details-title">
+            <header>
+              <div><span>REGISTRATION DETAILS</span><h2 id="admin-registration-details-title">{selected.registrationId}</h2></div>
+              <button type="button" aria-label="Close details" onClick={closeRegistrationDetails}><X aria-hidden="true" /></button>
+            </header>
+            <dl>
+              {Object.entries(selected)
+                .filter(([field, value]) => !['_id', '__v', 'versionKey'].includes(field) && typeof value !== 'object' && value !== undefined)
+                .map(([field, value]) => (
+                  <div key={field}>
+                    <dt>{field === 'transactionId' ? 'UTR Number' : field.replace(/[A-Z]/g, letter => ` ${letter}`).replace(/^./, letter => letter.toUpperCase())}</dt>
+                    <dd>{field === 'createdAt'
+                      ? new Date(value).toLocaleString('en-IN')
+                      : field === 'paymentStatus' ? labels[value] || String(value) : String(value)}</dd>
+                  </div>
+                ))}
+              {selected.leader && Object.entries(selected.leader).map(([field, value]) => (
+                <div key={`leader-${field}`}><dt>Leader {field}</dt><dd>{String(value || '—')}</dd></div>
+              ))}
+              {selected.members?.map((member, index) => (
+                <div key={`member-${index}`}>
+                  <dt>Member {index + 2}</dt>
+                  <dd>{[member.name, member.email, member.phone, member.branch, member.year].filter(Boolean).join(' · ') || '—'}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="admin-reference-drawer-actions">
+              <button className="admin-reference-button button-success" type="button" onClick={() => updateStatus(selected, 'verified')}>Verify Payment</button>
+              <button className="admin-reference-button button-danger" type="button" onClick={() => updateStatus(selected, 'rejected')}>Reject Payment</button>
+            </div>
+          </aside>
+        </div>
+      )}
+    </div>
+  )
 }

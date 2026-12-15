@@ -1,0 +1,217 @@
+.official-document-page {
+  max-width: 960px;
+}
+
+.official-document-heading h1 {
+  max-width: 820px;
+  margin: 10px auto;
+  color: #fff;
+  font: 400 clamp(2.4rem, 6vw, 4.2rem)/1 'Bebas Neue', sans-serif;
+  letter-spacing: .025em;
+  text-wrap: balance;
+}
+
+.official-document-heading > p {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.official-document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.official-document-actions .outline-button,
+.official-document-actions .gold-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.official-document-actions .outline-button {
+  padding: 10px 16px;
+}
+
+.official-document-actions .gold-button:disabled {
+  cursor: wait;
+  opacity: .75;
+}
+
+.official-document-content {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: clamp(20px, 5vw, 48px);
+}
+
+.official-document-cover {
+  padding: 0 0 24px;
+  border-bottom: 1px solid rgba(92, 225, 255, .28);
+}
+
+.official-document-cover > span,
+.official-document-cover > p,
+.official-document-end > span {
+  color: #A5AAC0;
+  font: 500 .68rem/1.6 'Sometype Mono', monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.official-document-cover > span {
+  color: var(--cyan);
+}
+
+.official-document-cover h2 {
+  margin: 10px 0 8px;
+  color: #fff;
+  font: 400 clamp(1.7rem, 4vw, 2.7rem)/1.12 'Bebas Neue', sans-serif;
+}
+
+.official-document-cover > p {
+  margin: 0;
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.official-document-introduction {
+  margin: 24px 0;
+  color: #D7D9E2;
+  font-size: .94rem;
+  line-height: 1.8;
+}
+
+.official-document-sections {
+  display: grid;
+  gap: 4px;
+}
+
+.official-document-section {
+  padding: 20px 0;
+  border-top: 1px solid rgba(138, 148, 166, .2);
+}
+
+.official-document-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 12px;
+  color: var(--gold);
+  font: 400 clamp(1.25rem, 3vw, 1.65rem)/1.2 'Bebas Neue', sans-serif;
+  letter-spacing: .025em;
+}
+
+.official-document-section h2 span {
+  flex: 0 0 auto;
+  color: var(--cyan);
+  font: 500 .68rem 'Sometype Mono', monospace;
+}
+
+.official-document-section ol {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding-left: 28px;
+  color: #C4C8D4;
+  font-size: .86rem;
+  line-height: 1.7;
+}
+
+.official-document-section li {
+  padding-left: 5px;
+}
+
+.official-document-section li::marker {
+  color: var(--cyan);
+  font: 500 .75rem 'Sometype Mono', monospace;
+}
+
+.official-document-end {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(92, 225, 255, .28);
+  text-align: center;
+}
+
+.official-document-end strong {
+  color: var(--gold);
+  font: 400 1.5rem 'Bebas Neue', sans-serif;
+  letter-spacing: .08em;
+}
+
+.official-document-end em {
+  color: #fff;
+  font: 500 .85rem 'Montserrat', sans-serif;
+}
+
+@media (max-width: 560px) {
+  .official-document-page {
+    width: min(100% - 28px, 1120px);
+    padding-top: 104px;
+    padding-bottom: 56px;
+  }
+
+  .official-document-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .official-document-actions > * {
+    width: 100%;
+  }
+
+  .official-document-content {
+    padding: 20px 16px;
+  }
+
+  .official-document-section {
+    padding: 16px 0;
+  }
+
+  .official-document-section ol {
+    padding-left: 24px;
+    font-size: .82rem;
+  }
+}
+
+@media print {
+  .cosmic-nav,
+  .cosmic-footer,
+  .official-document-actions,
+  .official-document-heading,
+  .official-document-end {
+    display: none !important;
+  }
+
+  .official-document-page {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    color: #172033;
+  }
+
+  .official-document-content {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .official-document-cover h2,
+  .official-document-section ol {
+    color: #172033;
+  }
+}

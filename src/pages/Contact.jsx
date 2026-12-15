@@ -1,44 +1,138 @@
 import { useState } from 'react'
-import { LoaderCircle, Send } from 'lucide-react'
-import { LOCATION_NOTE, VENUE_DISPLAY, VENUE_NOTE } from '../config/event'
+import { LoaderCircle, Mail, MapPin, Phone, Send, Zap } from 'lucide-react'
+import { FEST_NAME, HACKATHON_DURATION_LABEL, ORGANIZER_SHORT, VENUE_DISPLAY } from '../config/event'
 import { api } from '../utils/api'
+import './ContactReference.css'
 
-export default function Contact(){
-  const [status,setStatus]=useState('')
-  const [loading,setLoading]=useState(false)
-  const sendMessage=async values=>{
+const coordinatorPhone = '8766787283'
+const coordinatorEmail = 'lekhtembhare@gmail.com'
+
+export default function Contact() {
+  const [status, setStatus] = useState('')
+  const [statusTone, setStatusTone] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const sendMessage = async (values) => {
     setLoading(true)
     setStatus('Sending…')
-    try{
-      await api.post('/api/contact',values,{retryAction:()=>sendMessage(values)})
+    setStatusTone('pending')
+    try {
+      await api.post('/api/contact', values, { retryAction: () => sendMessage(values) })
       setStatus('Message sent successfully.')
-    }catch{
+      setStatusTone('success')
+    } catch {
       setStatus('Unable to send. Please try again.')
-    }finally{
+      setStatusTone('error')
+    } finally {
       setLoading(false)
     }
   }
-  const submit=e=>{
-    e.preventDefault()
-    sendMessage(Object.fromEntries(new FormData(e.currentTarget).entries()))
+
+  const submit = (event) => {
+    event.preventDefault()
+    sendMessage(Object.fromEntries(new FormData(event.currentTarget).entries()))
   }
-  return <div className="inner-page contact-page">
-    <section className="parchment-banner"><div className="banner-rod"/><span>OFFICIAL COMMUNICATION</span><h1>CONTACT US</h1><p>Have a question, an idea, or something exciting to discuss? We'd love to hear from you.</p></section>
-    <section className="contact-grid">
-      <form className="glass-card contact-form" onSubmit={submit}>
-        <span className="eyebrow-cosmic">REGISTRY</span><h2>Send a Message</h2>
-        <div className="field-row"><label>Name<input name="name" required/></label><label>Email<input name="email" type="email" required/></label></div>
-        <label>Subject<input name="subject" required/></label>
-        <label>Message<textarea name="message" rows={6} required/></label>
-        <button className="gold-button" disabled={loading}>{loading?<><LoaderCircle className="button-spinner"/> SENDING…</>:<>SEND <Send/></>}</button>
-        {status&&<p role="status">{status}</p>}
-      </form>
-      <aside className="glass-card location-card">
-        <span className="eyebrow-cosmic">OUR LOCATION</span><h2>Venue</h2><p>{VENUE_DISPLAY}</p>
-        <div className="map-placeholder">{LOCATION_NOTE}</div><p>{VENUE_NOTE}</p>
-        <h3>Event Coordinator</h3><strong>Lekh Tembhare</strong>
-        <a href="tel:+918766787283">8766787283</a><a href="mailto:lekhtembhare@gmail.com">lekhtembhare@gmail.com</a>
-      </aside>
-    </section>
-  </div>
+
+  return (
+    <div className="contact-reference-page">
+      <section className="contact-reference-hero">
+        <div className="contact-reference-grid-texture" aria-hidden="true" />
+        <div className="contact-reference-decoration" aria-hidden="true">
+          <div className="contact-reference-shape contact-reference-circle" />
+          <div className="contact-reference-shape contact-reference-orange" />
+          <div className="contact-reference-shape contact-reference-purple" />
+          <svg className="contact-reference-geometry" viewBox="0 0 280 220" fill="none">
+            <circle cx="180" cy="90" r="64" stroke="#2563EB" strokeOpacity=".16" strokeWidth="1.5" />
+            <circle cx="180" cy="90" r="92" stroke="#712AE2" strokeOpacity=".12" strokeWidth="1" strokeDasharray="5 5" />
+            <rect x="64" y="34" width="18" height="18" rx="5" fill="#EEF0FF" stroke="#2563EB" strokeOpacity=".35" strokeWidth="1.5" />
+            <circle cx="96" cy="170" r="5" fill="#006243" fillOpacity=".28" />
+            <circle cx="116" cy="170" r="4" fill="#BC0B3B" fillOpacity=".3" />
+          </svg>
+        </div>
+        <div className="contact-reference-hero-inner">
+          <div className="contact-reference-badges">
+            <span className="contact-reference-badge badge-blue"><Mail aria-hidden="true" />TECHALFA 2.0 · Contact Us</span>
+            <span className="contact-reference-badge badge-green"><Zap aria-hidden="true" />Organized by {ORGANIZER_SHORT}</span>
+          </div>
+          <div className="contact-reference-heading">
+            <h1>Get in Touch</h1>
+            <p>Have a question about team registration, event details, or TECHALFA 2.0? Reach out to the organizing team.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-reference-main">
+        <div className="contact-reference-grid-texture contact-reference-main-texture" aria-hidden="true" />
+        <div className="contact-reference-layout">
+          <div className="contact-reference-details">
+            <article className="contact-detail-card tone-blue">
+              <span className="contact-detail-icon"><Mail aria-hidden="true" /></span>
+              <div>
+                <span className="contact-detail-label">EMAIL</span>
+                <a className="contact-detail-value" href={`mailto:${coordinatorEmail}`}>{coordinatorEmail}</a>
+                <p>General inquiries &amp; team support.</p>
+              </div>
+            </article>
+            <article className="contact-detail-card tone-purple">
+              <span className="contact-detail-icon"><Phone aria-hidden="true" /></span>
+              <div>
+                <span className="contact-detail-label">PHONE</span>
+                <a className="contact-detail-value" href={`tel:+91${coordinatorPhone}`}>+91 {coordinatorPhone}</a>
+                <p>Direct organizer desk for urgent event queries.</p>
+              </div>
+            </article>
+            <article className="contact-detail-card tone-coral">
+              <span className="contact-detail-icon"><MapPin aria-hidden="true" /></span>
+              <div>
+                <span className="contact-detail-label">LOCATION</span>
+                <span className="contact-detail-value">{VENUE_DISPLAY}</span>
+                <p>{FEST_NAME} — {HACKATHON_DURATION_LABEL} National Hackathon</p>
+              </div>
+            </article>
+          </div>
+
+          <div className="contact-form-column">
+            <article className="contact-form-card">
+              <div className="contact-form-heading">
+                <span>MESSAGE US</span>
+                <h2>Send a Message</h2>
+                <p>Fill out the form below and our organizing team will get back to you.</p>
+              </div>
+
+              <form className="contact-reference-form" onSubmit={submit}>
+                <div className="contact-reference-fields">
+                  <div className="contact-reference-field">
+                    <label htmlFor="contact-name">Name</label>
+                    <input id="contact-name" name="name" type="text" autoComplete="name" minLength={2} maxLength={100} required placeholder="Your full name" />
+                  </div>
+                  <div className="contact-reference-field">
+                    <label htmlFor="contact-email">Email</label>
+                    <input id="contact-email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" />
+                  </div>
+                </div>
+                <div className="contact-reference-field">
+                  <label htmlFor="contact-subject">Subject</label>
+                  <input id="contact-subject" name="subject" type="text" minLength={2} maxLength={180} required placeholder="Team registration, sponsorship, or general question" />
+                </div>
+                <div className="contact-reference-field">
+                  <label htmlFor="contact-message">Message</label>
+                  <textarea id="contact-message" name="message" rows={4} minLength={10} maxLength={5000} required placeholder="Write your message here..." />
+                </div>
+
+                {status && <div className={`contact-reference-feedback feedback-${statusTone}`} role="status" aria-live="polite">{status}</div>}
+
+                <div className="contact-form-actions">
+                  <button type="submit" disabled={loading}>
+                    {loading ? <LoaderCircle className="contact-submit-spinner" aria-hidden="true" /> : <Send aria-hidden="true" />}
+                    <span>{loading ? 'Sending…' : 'Submit Message'}</span>
+                  </button>
+                  <span>Organized by {ORGANIZER_SHORT}</span>
+                </div>
+              </form>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
 }

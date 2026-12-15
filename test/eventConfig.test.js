@@ -1,8 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { getWorkshopPrice } from '../src/config/event.js'
+import { DOMAIN_COUNT, PRIZE_POOL, HACKATHON_DURATION_LABEL, VENUE } from '../src/config/event.js'
 
-test('workshop early-bird price applies through 31 December 2026 IST', () => {
-  assert.equal(getWorkshopPrice(new Date('2026-12-31T23:59:59.999+05:30')), 899)
-  assert.equal(getWorkshopPrice(new Date('2027-01-01T00:00:00+05:30')), 1000)
+test('TechAlfa event identity uses confirmed values', () => {
+  assert.equal(DOMAIN_COUNT, 5)
+  assert.equal(PRIZE_POOL, 100000)
+  assert.equal(HACKATHON_DURATION_LABEL, '24-Hour')
+  assert.equal(VENUE, 'Reveal Soon')
 })

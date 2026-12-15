@@ -1,0 +1,32 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "registrationIndexes": {
+      ".read": false,
+      ".write": false
+    },
+    "registrations": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$registrationId": {
+        ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        ".validate": "newData.hasChildren(['registrationId', 'teamName', 'teamSize', 'leader', 'members', 'transactionId', 'paymentStatus', 'createdAt', 'termsAcceptedAt', 'termsAccepted', 'accuracyConfirmed']) && newData.child('registrationId').val() === $registrationId && newData.child('teamName').isString() && newData.child('teamName').val().length >= 3 && newData.child('teamName').val().length <= 40 && newData.child('teamSize').isNumber() && newData.child('teamSize').val() >= 2 && newData.child('teamSize').val() <= 4 && ((newData.child('teamSize').val() === 2 && newData.child('members').hasChild('0') && !newData.child('members').hasChild('1') && !newData.child('members').hasChild('2') && !newData.child('members').hasChild('3')) || (newData.child('teamSize').val() === 3 && newData.child('members').hasChild('0') && newData.child('members').hasChild('1') && !newData.child('members').hasChild('2') && !newData.child('members').hasChild('3')) || (newData.child('teamSize').val() === 4 && newData.child('members').hasChild('0') && newData.child('members').hasChild('1') && newData.child('members').hasChild('2') && !newData.child('members').hasChild('3'))) && newData.child('transactionId').isString() && newData.child('transactionId').val().length >= 8 && newData.child('transactionId').val().length <= 25 && newData.child('paymentStatus').val().matches(/^(pending|verified|rejected)$/) && (data.exists() || newData.child('paymentStatus').val() === 'pending') && newData.child('createdAt').isNumber() && newData.child('termsAcceptedAt').isNumber() && newData.child('termsAccepted').val() === true && newData.child('accuracyConfirmed').val() === true",
+        "leader": {
+          ".validate": "newData.hasChildren(['name', 'email', 'phone', 'branch', 'year', 'college'])"
+        },
+        "members": {
+          "$memberId": {
+            ".validate": "newData.hasChildren(['name', 'email', 'phone', 'branch', 'year'])"
+          }
+        }
+      }
+    }
+  }
+}

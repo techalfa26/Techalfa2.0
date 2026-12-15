@@ -1,0 +1,279 @@
+.team-reference-page {
+  padding-top: 72px;
+  color: #0b1c30;
+  font-family: 'Geist', 'Montserrat', sans-serif;
+}
+
+.team-reference-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 0;
+  border-bottom: 1px solid #e2e8f0;
+  background:
+    radial-gradient(circle at 14% 20%, rgba(219, 225, 255, .85) 0%, transparent 44%),
+    radial-gradient(circle at 86% 24%, rgba(234, 221, 255, .72) 0%, transparent 42%),
+    radial-gradient(circle at 52% 85%, rgba(255, 219, 206, .55) 0%, transparent 45%),
+    linear-gradient(135deg, #fff 0%, #f8faff 55%, #fffbf8 100%);
+}
+
+.team-reference-grid-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, .16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, .16) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.team-reference-decoration {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.team-reference-shape { position: absolute; border: 1px solid; }
+
+.team-reference-circle {
+  top: -48px;
+  left: -48px;
+  width: 224px;
+  height: 224px;
+  border-color: rgba(219, 225, 255, .7);
+  border-radius: 50%;
+  background: rgba(238, 240, 255, .75);
+}
+
+.team-reference-orange {
+  right: 56px;
+  bottom: -40px;
+  width: 208px;
+  height: 112px;
+  border-color: rgba(255, 219, 206, .7);
+  border-radius: 12px;
+  background: rgba(255, 237, 231, .7);
+  transform: rotate(-6deg);
+}
+
+.team-reference-purple {
+  display: none;
+  top: 32px;
+  right: 96px;
+  width: 96px;
+  height: 96px;
+  border-color: rgba(234, 221, 255, .7);
+  border-radius: 8px;
+  background: rgba(247, 237, 255, .7);
+  transform: rotate(12deg);
+}
+
+.team-reference-geometry {
+  position: absolute;
+  top: 16px;
+  right: 32px;
+  width: 280px;
+  height: 220px;
+  opacity: .8;
+}
+
+.team-reference-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(1200px, 100%);
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.team-reference-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-reference-badge {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border: 1px solid;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(11, 28, 48, .06);
+  font: 500 12px/16px 'Geist', 'Montserrat', sans-serif;
+  white-space: nowrap;
+}
+
+.team-reference-badge svg { width: 16px; height: 16px; }
+.team-reference-badge.badge-purple { border-color: #eaddff; background: rgba(255,255,255,.95); color: #3f008e; }
+.team-reference-badge.badge-purple svg { color: #712ae2; }
+.team-reference-badge.badge-coral { border-color: #ffdadb; background: rgba(255,236,236,.95); color: #67001b; }
+.team-reference-badge.badge-coral svg { color: #bc0b3b; }
+
+.team-reference-heading { display: flex; max-width: 720px; flex-direction: column; gap: 8px; }
+.team-reference-page .team-reference-heading h1 {
+  margin: 0;
+  color: #0b1c30;
+  font: 700 clamp(28px, 3.34vw, 40px)/1.2 'Space Grotesk', sans-serif;
+  letter-spacing: -.75px;
+  text-wrap: balance;
+}
+
+.team-reference-page .team-reference-heading p {
+  max-width: 720px;
+  margin: 0;
+  color: #38485d;
+  font: 400 16px/26px 'Geist', 'Montserrat', sans-serif;
+  text-wrap: pretty;
+}
+
+.team-reference-members {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 0;
+  background: #fff;
+}
+
+.team-reference-members-texture { opacity: .4; }
+.team-reference-cards {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(960px, 100%);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 32px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.team-reference-card {
+  display: flex;
+  min-width: 0;
+  min-height: 352px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid;
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(11, 28, 48, .06);
+  transition: transform 150ms cubic-bezier(.2, 0, 0, 1), box-shadow 150ms ease;
+}
+
+.team-reference-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(11, 28, 48, .12);
+}
+
+.team-reference-card.tone-blue { border-color: #dbe1ff; background: #eef0ff; }
+.team-reference-card.tone-purple { border-color: #eaddff; background: #f7edff; }
+
+.team-reference-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.tone-blue .team-reference-profile { border-color: #dbe1ff; }
+.tone-purple .team-reference-profile { border-color: #eaddff; }
+
+.team-reference-photo {
+  display: flex;
+  width: 112px;
+  height: 112px;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+  border: 2px solid;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(11, 28, 48, .08);
+  font: 500 12px/16px 'Geist', 'Montserrat', sans-serif;
+}
+
+.team-reference-photo.tone-blue { border-color: #dbe1ff; background: #eef0ff; color: #004ac6; }
+.team-reference-photo.tone-purple { border-color: #eaddff; background: #f7edff; color: #712ae2; }
+.team-reference-photo svg { width: 36px; height: 36px; }
+.team-reference-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.team-reference-identity { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.team-reference-page .team-reference-identity h2 {
+  margin: 0;
+  color: #0b1c30;
+  font: 600 22px/30px 'Space Grotesk', sans-serif;
+  letter-spacing: -.25px;
+}
+
+.team-reference-identity > span {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px;
+  border: 1px solid;
+  border-radius: 999px;
+  font: 500 12px/16px 'Geist', 'Montserrat', sans-serif;
+}
+
+.tone-blue .team-reference-identity > span { border-color: #dbe1ff; background: #eef0ff; color: #002a78; }
+.tone-purple .team-reference-identity > span { border-color: #eaddff; background: #f7edff; color: #3f008e; }
+
+.team-reference-socials { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.team-reference-socials a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 1px solid;
+  border-radius: 8px;
+  background: #fff;
+  font: 600 14px/20px 'Geist', 'Montserrat', sans-serif;
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.tone-blue .team-reference-socials a { border-color: #dbe1ff; color: #0b1c30; }
+.tone-blue .team-reference-socials a:hover { background: #004ac6; color: #fff; }
+.tone-purple .team-reference-socials a { border-color: #eaddff; color: #0b1c30; }
+.tone-purple .team-reference-socials a:hover { background: #712ae2; color: #fff; }
+.team-reference-page a:focus-visible { outline: 2px solid #004ac6; outline-offset: 3px; }
+
+@media (min-width: 768px) {
+  .team-reference-hero-inner { padding-right: 32px; padding-left: 32px; }
+  .team-reference-purple { display: block; }
+  .team-reference-members { padding-top: 64px; padding-bottom: 64px; }
+}
+
+@media (max-width: 767px) {
+  .team-reference-hero { padding: 40px 0; }
+  .team-reference-hero-inner { padding-right: 16px; padding-left: 16px; }
+  .team-reference-members { padding: 40px 0; }
+  .team-reference-cards { grid-template-columns: 1fr; gap: 24px; padding-right: 16px; padding-left: 16px; }
+  .team-reference-page .team-reference-heading h1 { font-size: 28px; line-height: 36px; letter-spacing: -.5px; }
+  .team-reference-page .team-reference-heading p { font-size: 15px; line-height: 24px; }
+}
+
+@media (max-width: 480px) {
+  .team-reference-badge { padding-right: 9px; padding-left: 9px; font-size: 11px; }
+  .team-reference-card { padding: 16px; }
+  .team-reference-profile { padding: 20px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-reference-card,
+  .team-reference-socials a { transition: none; }
+}

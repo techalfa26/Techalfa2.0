@@ -68,15 +68,15 @@ body{background:var(--void);color:var(--white)}
 .home-teasers h2 em,.utility-heading h1 em,.not-found-page h1 em{color:var(--gold);font-style:normal}
 .teaser-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1120px;margin:auto}
 .teaser-card{position:relative;display:flex;min-height:270px;flex-direction:column;align-items:flex-start;padding:28px;border:1px solid rgba(242,182,50,.55);border-radius:4px;background:rgba(14,20,36,.88);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
-.teaser-card.envision-teaser{border-color:rgba(215,38,61,.8);box-shadow:inset 0 0 28px rgba(215,38,61,.1)}
+.teaser-card.hackathon-teaser{border-color:rgba(215,38,61,.8);box-shadow:inset 0 0 28px rgba(215,38,61,.1)}
 .teaser-meta{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;color:#A5AAC0;font:500 .68rem 'Sometype Mono',monospace}
 .teaser-meta strong{padding:7px 10px;border-radius:3px;background:var(--gold);color:var(--void)}
-.envision-teaser .teaser-meta strong{background:var(--hero-red);color:#fff}
+.hackathon-teaser .teaser-meta strong{background:var(--hero-red);color:#fff}
 .teaser-card h3{margin:24px 0 8px;font:400 clamp(2rem,4vw,3rem)/1 'Bebas Neue',sans-serif}
 .teaser-card p{max-width:560px;min-height:44px;color:#A5AAC0;line-height:1.6}
 .teaser-card .gold-button,.teaser-card .outline-button{margin-top:auto}
 .teaser-fee{position:absolute;right:26px;bottom:40px;color:#A5AAC0;font:500 .65rem 'Sometype Mono',monospace}
-.envision-teaser .gold-button{margin-right:auto}
+.hackathon-teaser .gold-button{margin-right:auto}
 .inner-page{padding-top:72px}
 .parchment-banner{transform:none;border-color:rgba(242,182,50,.5);background:rgba(14,20,36,.9);color:#fff;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
 .parchment-banner p{color:#A5AAC0}
@@ -177,7 +177,7 @@ body{background:var(--void);color:var(--white)}
   .teaser-card{padding:22px}
   .teaser-meta{align-items:flex-start;flex-direction:column}
   .teaser-fee{position:static;margin-top:12px}
-  .envision-teaser .gold-button{margin:0}
+  .hackathon-teaser .gold-button{margin:0}
   .cosmic-footer{margin:0 12px 84px}
   .server-toast{left:12px;right:12px;bottom:142px;transform:none;width:auto;max-width:none;justify-content:space-between}
   .utility-page,.admin-page{width:calc(100% - 32px);padding:100px 0 110px}

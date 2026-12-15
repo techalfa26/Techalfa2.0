@@ -7,7 +7,6 @@ export const teamGroups = [
   ] },
   { title:'TEAM LEADS', members:[
     {name:'Rajiv Tiwari',role:'Technical Team Lead',photo:''},
-    {name:'Narayani Wadhai',role:'Workshop Team Lead',photo:''},
     {name:'Jai Jadhav',role:'Accommodation Team Lead',photo:''},
   ] },
 ]

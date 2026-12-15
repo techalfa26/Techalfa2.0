@@ -1,4 +1,4 @@
-const configuredBaseUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '')
+const configuredBaseUrl = (import.meta.env?.VITE_API_URL || '').trim().replace(/\/+$/, '')
 const API_BASE_URL = configuredBaseUrl.replace(/\/api$/i, '')
 const DEFAULT_TIMEOUT = 18_000
 const RETRY_DELAYS = [2_000, 5_000]
@@ -15,7 +15,7 @@ export class ApiError extends Error {
 }
 
 function isRetryable(error) {
-  return error.status === 0 || error.status >= 500
+  return error.networkUnavailable
 }
 
 function wait(milliseconds) {
@@ -73,7 +73,13 @@ export async function apiRequest(path, {
               networkUnavailable:false,
             })
           }
-          result = {}
+          result = {
+            error:[502, 504].includes(response.status)
+              ? `The API proxy could not reach the backend (HTTP ${response.status}). Check that the API service is running and the proxy target matches its port.`
+              : response.status >= 500
+                ? `The API service returned HTTP ${response.status}. Check the backend logs for details.`
+                : `The API returned an unreadable error response (HTTP ${response.status}).`,
+          }
         }
       }
 
@@ -81,7 +87,7 @@ export async function apiRequest(path, {
         throw new ApiError(result.error || `Request failed (${response.status}).`, {
           status:response.status,
           fields:Array.isArray(result.fields) ? result.fields : [],
-          networkUnavailable:response.status >= 500 && !result.error,
+          networkUnavailable:[502, 504].includes(response.status),
         })
       }
 
