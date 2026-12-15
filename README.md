@@ -99,7 +99,7 @@ Event values live in `src/config/event.js`: TechAlfa 2.0, 3rd Edition, Reveal So
 
 ## Deployment
 
-The Vercel deployment serves the Vite client from `dist` and the existing Express API through the catch-all Node.js function at `api/[...path].js`. Vercel routes `/api/*` to that function; no rewrite is needed. The function exports `server/src/app.js`, so the same validation, Firebase registration service, payment verification, and contact handler are used in development and production. `server/src/server.js` remains the long-running entry point for local development and non-serverless Node.js hosts.
+The Vercel deployment serves the Vite client from `dist` and sends all `/api/*` requests through one Node.js function, `api/index.js`, to the existing Express app at `server/src/app.js`. The root `vercel.json` rewrite preserves the original API path for Express while routing it to that function. This avoids overlapping catch-all, static, and nested function entries. `server/src/server.js` remains the long-running entry point for local development and non-serverless Node.js hosts.
 
 1. Deploy the repository root as the Vercel project root with the Vite build (`npm run build`) and `dist` output directory. Vercel must include the root `api/` function directory in the deployment.
 2. Set `CLIENT_ORIGIN=https://techalfa20.vercel.app` in Vercel's private environment settings. Add any intended preview origins explicitly if preview deployments need browser access.
