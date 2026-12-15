@@ -117,4 +117,5 @@ The TechAlfa logo is supplied with the project. Google Fonts (Allura, Bebas Neue
 - Stop the API and confirm Home loads without a toast; a failed registration, contact, chat, or status action retries and then shows a dismissible toast.
 - Check layout at 360, 768, 1280 and 1920px; disable WebGL and enable reduced motion to confirm fallbacks.
 #   T e c h a l f a 2 . 0  
+ #   T e c h a l f a 2 . 0  
  
