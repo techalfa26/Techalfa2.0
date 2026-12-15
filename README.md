@@ -9,7 +9,8 @@ TechAlfa 2.0 is a React/Vite event site with an Express API. Hackathon registrat
 - `client/.env.example` — optional production API URL template; Vite reads the project-root environment files.
 - `server/src/` — Express application, API routes, validators, Firebase registration services, and optional contact-message persistence.
 - `.env.example` — canonical backend environment template. The API reads the project-root `.env`.
-- `public/` — static public assets.
+- `public/` — static public assets and pages.
+- `public/landing-pages/envision-2027-preview.html` — migrated static UI page. It reuses the shared `public/assets/kage/` assets.
 
 The existing Vite app is configured at the repository root, so source remains in `src/` rather than `client/src/`. The `client/` directory holds its Vite environment file.
 
