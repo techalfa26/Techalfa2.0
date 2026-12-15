@@ -118,4 +118,5 @@ The TechAlfa logo is supplied with the project. Google Fonts (Allura, Bebas Neue
 - Check layout at 360, 768, 1280 and 1920px; disable WebGL and enable reduced motion to confirm fallbacks.
 #   T e c h a l f a 2 . 0  
  #   T e c h a l f a 2 . 0  
+ #   T e c h a l f a 2 . 0  
  
