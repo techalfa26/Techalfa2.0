@@ -53,11 +53,10 @@ export default function Sponsors() {
           </div>
           <div className="sponsors-ref-heading">
             <h1>Powering Student Innovation Together</h1>
-            <p>Meet the TECHALFA 2.0 partners: Code For Simples Community as our Community Sponsor and Wide Softech Pvt. Ltd. as our Powered By partner.</p>
+            <p>Meet the TECHALFA 2.0 Powered By partner, Wide Softech Pvt. Ltd.</p>
           </div>
           <nav className="sponsors-ref-anchor-links" aria-label="Sponsor categories">
             <a href="#powered-by">Powered By</a>
-            <a href="#community-sponsor">Community Sponsor</a>
           </nav>
         </div>
       </section>
@@ -81,29 +80,6 @@ export default function Sponsors() {
                 artClassName="sponsors-powered-art"
               />
             ))}
-          </div>
-        </div>
-      </section>
-      <section id="community-sponsor" className="sponsors-reference-section">
-        <div className="sponsors-ref-container sponsors-section-content">
-          <div className="sponsors-section-heading">
-            <div>
-              <span className="sponsors-section-label label-green">COMMUNITY SPONSOR</span>
-              <h2>Community Sponsor</h2>
-            </div>
-            <p>Code For Simples Community.</p>
-          </div>
-          <div className="sponsors-community-layout">
-            <div className="sponsors-community-grid">
-              {getTierSponsors('community').map((sponsor) => (
-                <SponsorLinkCard
-                  key={sponsor.name}
-                  sponsor={sponsor}
-                  cardClassName="sponsors-community-slot"
-                  artClassName="sponsors-community-art"
-                />
-              ))}
-            </div>
             <article className="sponsors-cta-card">
               <header>
                 <span>ORGANISER</span>
