@@ -1,8 +1,6 @@
 import { BadgeCheck, UserRound, UsersRound } from 'lucide-react'
-import { teamGroups } from '../data/team'
+import { teamMembers } from '../data/team'
 import './TeamReference.css'
-
-const leadTeam = teamGroups.find((group) => group.title === 'LEAD TEAM').members.slice(0, 2)
 
 function TeamMemberCard({ member, index }) {
   const tone = index === 0 ? 'blue' : 'purple'
@@ -17,7 +15,6 @@ function TeamMemberCard({ member, index }) {
         </div>
         <div className="team-reference-identity">
           <h2>{member.name}</h2>
-          <span>{member.role}</span>
         </div>
       </div>
       {member.socials?.length > 0 && (
@@ -52,8 +49,8 @@ export default function Team() {
         </div>
         <div className="team-reference-hero-inner">
           <div className="team-reference-badges">
-            <span className="team-reference-badge badge-purple"><UsersRound aria-hidden="true" />TECHALFA 2.0 · Core Team</span>
-            <span className="team-reference-badge badge-coral"><BadgeCheck aria-hidden="true" />Organized by TechAlfa India</span>
+            <span className="team-reference-badge badge-purple"><UsersRound aria-hidden="true" />TECHALFA 2.0</span>
+            <span className="team-reference-badge badge-coral"><BadgeCheck aria-hidden="true" />TechAlfa India</span>
           </div>
           <div className="team-reference-heading">
             <h1>Meet the Team</h1>
@@ -65,7 +62,7 @@ export default function Team() {
       <section className="team-reference-members">
         <div className="team-reference-grid-texture team-reference-members-texture" aria-hidden="true" />
         <div className="team-reference-cards">
-          {leadTeam.map((member, index) => <TeamMemberCard key={member.name} member={member} index={index} />)}
+          {teamMembers.map((member, index) => <TeamMemberCard key={member.name} member={member} index={index} />)}
         </div>
       </section>
     </div>

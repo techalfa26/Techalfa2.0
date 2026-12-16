@@ -14,6 +14,9 @@
   --paper: #05070a;
   --surface: #0a0e12;
   --line: rgba(223, 231, 224, .13);
+  --glass-card-surface: linear-gradient(145deg, rgba(223, 231, 224, .105), rgba(223, 231, 224, .025)), rgba(10, 14, 18, .64);
+  --glass-card-shadow: 0 16px 38px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(223, 231, 224, .045);
+  --glass-card-blur: 18px;
   --display: 'Onest', 'NotoJP', sans-serif;
   --body: 'Onest', sans-serif;
   color-scheme: dark;
@@ -196,6 +199,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .home-info-card h3,
 .home-domain-card h3,
 .home-reason-card h3,
+.home-event-fact-card h3,
 .home-event-detail strong,
 .home-organizer-copy h2,
 .home-cta-content h2 { color: var(--white); }
@@ -206,6 +210,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .home-section-heading > p,
 .home-about-copy > p,
 .home-info-card p,
+.home-event-fact-card p,
 .home-reason-card p,
 .home-organizer-copy p,
 .home-cta-content p { color: #aab4ad; }
@@ -244,17 +249,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .home-info-card,
 .home-domain-card,
 .home-reason-card,
-.home-event-detail {
+.home-event-detail,
+.home-event-fact-card {
   border-color: rgba(223, 231, 224, .13);
-  background: linear-gradient(145deg, rgba(15, 20, 23, .96), rgba(8, 11, 14, .94));
-  box-shadow: 0 16px 38px rgba(0, 0, 0, .18);
+  background: var(--glass-card-surface);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
 }
 .home-info-card:hover,
 .home-domain-card:hover,
 .home-reason-card:hover,
-.home-event-detail:hover {
+.home-event-detail:hover,
+.home-event-fact-card:hover {
   border-color: rgba(224, 35, 28, .52);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, .34);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(223, 231, 224, .08);
 }
 .home-info-card::after { border-color: rgba(224, 35, 28, .18); }
 .home-card-icon,
@@ -265,13 +274,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .tone-purple .home-domain-icon,
 .tone-purple .home-reason-icon,
 .tone-coral .home-card-icon,
-.tone-coral .home-domain-icon,
 .tone-coral .home-reason-icon,
 .tone-orange .home-card-icon,
-.tone-orange .home-domain-icon,
 .tone-orange .home-reason-icon,
 .tone-green .home-card-icon,
-.tone-green .home-domain-icon,
 .tone-green .home-reason-icon {
   border-color: rgba(224, 35, 28, .3);
   background: rgba(224, 35, 28, .11);
@@ -279,18 +285,50 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .home-card-index,
 .home-domain-number { color: #78837c; }
-.home-domain-line,
-.tone-purple .home-domain-line,
-.tone-coral .home-domain-line,
-.tone-orange .home-domain-line,
-.tone-green .home-domain-line { background: var(--hero-red); }
+.home-domain-line { background: var(--hero-red); }
+.home-domain-card.tone-purple .home-domain-icon {
+  border-color: rgba(183, 132, 255, .42);
+  background: rgba(113, 42, 226, .22);
+  color: #d3b7ff;
+}
+.home-domain-card.tone-blue .home-domain-icon {
+  border-color: rgba(92, 151, 255, .42);
+  background: rgba(37, 99, 235, .22);
+  color: #b7ceff;
+}
+.home-domain-card.tone-green .home-domain-icon {
+  border-color: rgba(89, 190, 141, .42);
+  background: rgba(0, 98, 67, .22);
+  color: #9ce5c0;
+}
+.home-domain-card.tone-orange .home-domain-icon {
+  border-color: rgba(219, 148, 97, .42);
+  background: rgba(167, 58, 0, .22);
+  color: #f0bf91;
+}
+.home-domain-card.tone-coral .home-domain-icon {
+  border-color: rgba(255, 116, 108, .42);
+  background: rgba(224, 35, 28, .2);
+  color: #ffaaa4;
+}
+.home-domain-card.tone-purple .home-domain-line { background: #c6a4ff; }
+.home-domain-card.tone-blue .home-domain-line { background: #9dbbff; }
+.home-domain-card.tone-green .home-domain-line { background: #86d8b0; }
+.home-domain-card.tone-orange .home-domain-line { background: #e6a976; }
+.home-domain-card.tone-coral .home-domain-line { background: #ff938b; }
 .home-prize-section {
   background:
     radial-gradient(ellipse at 82% 45%, rgba(224, 35, 28, .2), transparent 39%),
     linear-gradient(120deg, #080b0f, #151012 58%, #0a0e12);
   color: var(--white);
 }
-.home-prize-inner { border-color: rgba(224, 35, 28, .27); background: rgba(5, 7, 10, .44); }
+.home-prize-inner {
+  border-color: rgba(224, 35, 28, .27);
+  background: var(--glass-card-surface);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
+}
 .home-prize-eyebrow,
 .home-prize-footnote { color: #aab4ad; }
 .home-prize-eyebrow svg,
@@ -299,17 +337,29 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .home-prize-value strong { color: #ff5a3c; }
 .home-prize-copy h2 { color: var(--white); }
 .home-prize-copy p { color: #aab4ad; }
-.home-prize-consolation { border-color: rgba(201, 162, 74, .28); background: rgba(17, 22, 25, .72); }
+.home-prize-consolation {
+  border-color: rgba(201, 162, 74, .28);
+  background: linear-gradient(145deg, rgba(201, 162, 74, .12), rgba(223, 231, 224, .025)), rgba(10, 14, 18, .52);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+}
 .home-prize-consolation > svg { color: #d9bd7d; }
 .home-prize-consolation p { color: #dfe7e0; }
-.home-prize-value { border-color: rgba(201, 162, 74, .42); background: rgba(10, 14, 18, .72); }
+.home-prize-value {
+  border-color: rgba(201, 162, 74, .42);
+  background: linear-gradient(145deg, rgba(201, 162, 74, .14), rgba(223, 231, 224, .025)), rgba(10, 14, 18, .56);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+}
 .home-prize-overline { color: #d9bd7d; }
 .home-prize-decoration span { border-color: rgba(224, 35, 28, .16); }
 .home-prize-decoration span:nth-child(3) { border-color: rgba(201, 162, 74, .18); }
 .home-sponsor-card {
   border-color: rgba(223, 231, 224, .16);
-  background: linear-gradient(145deg, #101417, #080b0e);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, .22);
+  background: var(--glass-card-surface);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
 }
 .home-sponsor-card:hover { border-color: rgba(224, 35, 28, .55); }
 .home-sponsor-category {
@@ -341,7 +391,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   border-color: rgba(224, 35, 28, .32);
   background:
     radial-gradient(ellipse at 89% 12%, rgba(224, 35, 28, .2), transparent 39%),
-    linear-gradient(115deg, #0c0f12, #080b0f 62%, #11090a);
+    linear-gradient(115deg, rgba(224, 35, 28, .08), rgba(223, 231, 224, .025) 62%, rgba(201, 162, 74, .07)),
+    rgba(10, 14, 18, .62);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
   box-shadow: 0 22px 65px rgba(0, 0, 0, .3);
 }
 .home-cta-eyebrow { color: #aab4ad; }
@@ -396,17 +449,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .cosmic-shell .about-reference-page :is(.about-community-card, .about-purpose-card, .about-overview-card, .about-official-document-card) {
   border-color: rgba(223, 231, 224, .14);
-  background: linear-gradient(145deg, #111619, #0a0e12);
+  background: var(--glass-card-surface);
   color: var(--white);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .16);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
 }
 .cosmic-shell .about-reference-page .about-purpose-card.tone-blue {
   border-color: rgba(92, 151, 255, .34);
-  background: linear-gradient(145deg, #102033, #0a0e12);
+  background: linear-gradient(145deg, rgba(37, 99, 235, .16), rgba(223, 231, 224, .02)), rgba(10, 14, 18, .62);
 }
 .cosmic-shell .about-reference-page .about-purpose-card.tone-purple {
   border-color: rgba(183, 132, 255, .32);
-  background: linear-gradient(145deg, #1a1225, #0a0e12);
+  background: linear-gradient(145deg, rgba(113, 42, 226, .15), rgba(223, 231, 224, .02)), rgba(10, 14, 18, .62);
 }
 .cosmic-shell .about-reference-page .about-purpose-card.tone-blue .about-icon-box {
   border-color: rgba(92, 151, 255, .4);
@@ -420,15 +475,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .cosmic-shell .about-reference-page .about-values-grid .about-community-card.tone-coral {
   border-color: rgba(255, 116, 108, .32);
-  background: linear-gradient(145deg, #211113, #0b0f12);
+  background: linear-gradient(145deg, rgba(224, 35, 28, .15), rgba(223, 231, 224, .02)), rgba(10, 14, 18, .62);
 }
 .cosmic-shell .about-reference-page .about-values-grid .about-community-card.tone-green {
   border-color: rgba(89, 190, 141, .32);
-  background: linear-gradient(145deg, #10201a, #0b0f12);
+  background: linear-gradient(145deg, rgba(0, 98, 67, .18), rgba(223, 231, 224, .02)), rgba(10, 14, 18, .62);
 }
 .cosmic-shell .about-reference-page .about-values-grid .about-community-card.tone-orange {
   border-color: rgba(219, 148, 97, .32);
-  background: linear-gradient(145deg, #21170f, #0b0f12);
+  background: linear-gradient(145deg, rgba(167, 58, 0, .16), rgba(223, 231, 224, .02)), rgba(10, 14, 18, .62);
 }
 .cosmic-shell .about-reference-page .about-values-grid .tone-coral .about-icon-box {
   border-color: rgba(255, 116, 108, .38);
@@ -447,19 +502,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .cosmic-shell .about-reference-page .about-overview-card.tone-green {
   border-color: rgba(89, 190, 141, .3);
-  background: linear-gradient(145deg, #10201a, #0a0e12);
+  background: linear-gradient(145deg, rgba(0, 98, 67, .18), rgba(223, 231, 224, .02)), rgba(10, 14, 18, .62);
 }
 .cosmic-shell .about-reference-page .about-overview-card.tone-orange {
   border-color: rgba(219, 148, 97, .3);
-  background: linear-gradient(145deg, #21170f, #0a0e12);
+  background: linear-gradient(145deg, rgba(167, 58, 0, .16), rgba(223, 231, 224, .02)), rgba(10, 14, 18, .62);
 }
 .cosmic-shell .about-reference-page .about-overview-card.tone-coral {
   border-color: rgba(255, 116, 108, .3);
-  background: linear-gradient(145deg, #211113, #0a0e12);
+  background: linear-gradient(145deg, rgba(224, 35, 28, .15), rgba(223, 231, 224, .02)), rgba(10, 14, 18, .62);
 }
 .cosmic-shell .about-reference-page .about-overview-card.tone-neutral {
   border-color: rgba(92, 151, 255, .3);
-  background: linear-gradient(145deg, #102033, #0a0e12);
+  background: linear-gradient(145deg, rgba(37, 99, 235, .16), rgba(223, 231, 224, .02)), rgba(10, 14, 18, .62);
 }
 .cosmic-shell .about-reference-page .about-overview-card.tone-green .about-icon-box {
   border-color: rgba(89, 190, 141, .38);
@@ -483,11 +538,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .cosmic-shell .about-reference-page .about-official-document-card.tone-blue {
   border-color: rgba(92, 151, 255, .34);
-  background: linear-gradient(145deg, #102033, #0a0e12);
+  background: linear-gradient(145deg, rgba(37, 99, 235, .16), rgba(223, 231, 224, .02)), rgba(10, 14, 18, .62);
 }
 .cosmic-shell .about-reference-page .about-official-document-card.tone-purple {
   border-color: rgba(183, 132, 255, .32);
-  background: linear-gradient(145deg, #1a1225, #0a0e12);
+  background: linear-gradient(145deg, rgba(113, 42, 226, .15), rgba(223, 231, 224, .02)), rgba(10, 14, 18, .62);
 }
 .cosmic-shell .about-reference-page :is(.about-community-intro h2, .about-section-heading h2, .about-overview-heading h2) { color: var(--white); }
 .cosmic-shell .about-reference-page :is(.about-community-intro p, .about-section-heading > p, .about-overview-heading > p, .about-card-copy p) { color: #aab4ad; }
@@ -504,10 +559,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--white);
 }
 .cosmic-shell .about-reference-page .about-purpose-facts span { color: #ff746c; }
-.cosmic-shell .about-reference-page .about-values-grid .about-community-card { background: #0b0f12; }
+.cosmic-shell .about-reference-page .about-values-grid .about-community-card { background: var(--glass-card-surface); }
 .cosmic-shell .about-reference-page .about-overview-feature {
-  background: linear-gradient(145deg, #7d1714, #30100f 58%, #120d0d);
+  border-color: rgba(224, 35, 28, .32);
+  background: linear-gradient(145deg, rgba(224, 35, 28, .2), rgba(223, 231, 224, .025) 58%, rgba(201, 162, 74, .07)), rgba(10, 14, 18, .58);
   color: var(--white);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
 }
 .cosmic-shell .about-reference-page .about-feature-badge { background: #0a0e12; color: var(--white); }
 .cosmic-shell .about-reference-page .about-feature-badge svg { color: #ff746c; }
@@ -547,8 +606,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .cosmic-shell .sponsors-reference-page .sponsors-tier-slot,
 .cosmic-shell .sponsors-reference-page .sponsors-community-slot {
   border-color: rgba(223, 231, 224, .14);
-  background: linear-gradient(145deg, #111619, #0a0e12);
+  background: var(--glass-card-surface);
   color: var(--white);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
 }
 .cosmic-shell .sponsors-reference-page .sponsors-title-art,
 .cosmic-shell .sponsors-reference-page .sponsors-powered-art,
@@ -557,8 +619,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .cosmic-shell .sponsors-reference-page .sponsors-card-caption > small { color: #ff746c; }
 .cosmic-shell .sponsors-reference-page .sponsors-cta-card {
   border: 1px solid rgba(201, 162, 74, .34);
-  background: linear-gradient(145deg, #211512, #0e0e0e);
+  background: linear-gradient(145deg, rgba(201, 162, 74, .14), rgba(223, 231, 224, .025)), rgba(10, 14, 18, .58);
   color: var(--white);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
 }
 .cosmic-shell .sponsors-reference-page .sponsors-cta-card p { color: #aab4ad; }
 .cosmic-shell .sponsors-reference-page .sponsors-cta-card a { background: var(--hero-red); color: #fff; }
@@ -566,8 +631,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .cosmic-shell .team-reference-page .team-reference-members { background: linear-gradient(180deg, #080b0f, #05070a); }
 .cosmic-shell .team-reference-page :is(.team-reference-card, .team-reference-profile, .team-reference-socials a) {
   border-color: rgba(223, 231, 224, .15);
-  background: linear-gradient(145deg, #111619, #0a0e12);
+  background: var(--glass-card-surface);
   color: var(--white);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
 }
 .cosmic-shell .team-reference-page :is(.team-reference-identity h2, .team-reference-heading h1) { color: var(--white); }
 .cosmic-shell .team-reference-page :is(.team-reference-heading p, .team-reference-group h2) { color: #aab4ad; }
@@ -586,8 +654,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .cosmic-shell .contact-reference-page .contact-reference-main { background: linear-gradient(180deg, #080b0f, #05070a); }
 .cosmic-shell .contact-reference-page :is(.contact-detail-card, .contact-form-card) {
   border-color: rgba(223, 231, 224, .15);
-  background: linear-gradient(145deg, #111619, #0a0e12);
+  background: var(--glass-card-surface);
   color: var(--white);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
 }
 .cosmic-shell .contact-reference-page .contact-detail-card { color: var(--white); }
 .cosmic-shell .contact-reference-page :is(.contact-detail-label, .contact-detail-value, .contact-form-heading h2, .contact-reference-field label) { color: var(--white); }
@@ -615,9 +686,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .cosmic-shell .registration-reference-page .registration-reference-main { background: linear-gradient(180deg, #080b0f, #05070a); }
 .cosmic-shell .registration-reference-page :is(.registration-progress, .registration-reference-card, .registration-success-card, .registration-member-card, .registration-fee-panel, .registration-review-grid, .registration-confirmation) {
   border-color: rgba(223, 231, 224, .15);
-  background: linear-gradient(145deg, #111619, #0a0e12);
+  background: var(--glass-card-surface);
   color: var(--white);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .16);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
 }
 .cosmic-shell .registration-reference-page :is(.registration-step-heading, .registration-step-heading.tone-blue, .registration-step-heading.tone-purple, .registration-step-heading.tone-green, .registration-step-heading.tone-orange, .registration-step-heading.tone-coral) {
   border-color: rgba(224, 35, 28, .35);
@@ -653,15 +726,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .cosmic-shell .registration-reference-page .registration-qr-panel {
   border-color: rgba(223, 231, 224, .24);
-  background: #05070a;
+  background: rgba(5, 7, 10, .48);
   color: var(--white);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
 }
 .cosmic-shell .registration-reference-page .registration-qr-panel :is(svg, strong) { color: #ff746c; }
 .cosmic-shell .registration-reference-page .registration-review-grid,
-.cosmic-shell .registration-reference-page .registration-success-summary { border-color: rgba(223, 231, 224, .15); background: #05070a; }
+.cosmic-shell .registration-reference-page .registration-success-summary {
+  border-color: rgba(223, 231, 224, .15);
+  background: rgba(5, 7, 10, .4);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+}
 .cosmic-shell .registration-reference-page .registration-success-card {
   border-color: rgba(201, 162, 74, .4);
-  background: linear-gradient(145deg, #111619, #0a0e12);
+  background: linear-gradient(145deg, rgba(201, 162, 74, .12), rgba(223, 231, 224, .025)), rgba(10, 14, 18, .58);
 }
 .cosmic-shell .registration-reference-page :is(.registration-success-eyebrow, .registration-success-value.registration-id) { color: #ff746c; }
 .cosmic-shell .registration-reference-page .registration-success-card > p { color: #aab4ad; }
@@ -693,16 +773,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     url('/assets/kage/kage-moonwater.webp') center / cover no-repeat;
 }
 .cosmic-shell .admin-reference-auth-card,
-.cosmic-shell .admin-reference-sidebar,
-.cosmic-shell .admin-reference-main,
 .cosmic-shell .admin-reference-panel,
 .cosmic-shell .admin-reference-session,
-.cosmic-shell .admin-reference-drawer,
+.cosmic-shell .admin-reference-drawer {
+  border-color: rgba(223, 231, 224, .14);
+  background: var(--glass-card-surface);
+  color: var(--white);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
+}
+.cosmic-shell .admin-reference-sidebar,
+.cosmic-shell .admin-reference-main,
 .cosmic-shell .admin-reference-mobilebar,
 .cosmic-shell .admin-reference-mobile-menu,
 .cosmic-shell .admin-reference-mobile-menu button {
   border-color: rgba(223, 231, 224, .14);
-  background: #0a0e12;
+  background: rgba(10, 14, 18, .88);
   color: var(--white);
 }
 .cosmic-shell .admin-reference-auth-card h1,
@@ -759,12 +846,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     url('/assets/kage/kage-approach.webp') center 48% / cover no-repeat;
 }
 .cosmic-shell .admin-reference-badge { border-color: rgba(224, 35, 28, .35); background: rgba(10, 14, 18, .9); color: var(--white); }
-.cosmic-shell .admin-reference-page .admin-reference-stat { background: linear-gradient(145deg, #111619, #0a0e12); }
+.cosmic-shell .admin-reference-page .admin-reference-stat {
+  background: var(--glass-card-surface);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
+}
 .cosmic-shell .admin-reference-page .admin-reference-stat strong,
 .cosmic-shell .admin-reference-page .admin-reference-stat p { color: var(--white); }
 .cosmic-shell .admin-reference-table-wrap { border-color: rgba(223, 231, 224, .15); }
-.cosmic-shell .admin-reference-table-wrap table { background: #080b0f; }
-.cosmic-shell .admin-reference-table-wrap thead { background: #111619; }
+.cosmic-shell .admin-reference-table-wrap table { background: rgba(8, 11, 15, .38); }
+.cosmic-shell .admin-reference-table-wrap thead { background: rgba(223, 231, 224, .06); }
 .cosmic-shell .admin-reference-table-wrap th,
 .cosmic-shell .admin-reference-table-wrap td { border-color: rgba(223, 231, 224, .12); color: #dfe7e0; }
 .cosmic-shell .admin-reference-table-wrap th { color: #aab4ad; }
@@ -799,7 +891,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .cosmic-shell .admin-reference-drawer dt,
 .cosmic-shell .admin-reference-contact-toolbar > span { color: #aab4ad; }
 .cosmic-shell .admin-reference-drawer dd a { color: #ff746c; }
-.cosmic-shell .admin-reference-contact-body { border-color: var(--line); background: #05070a; }
+.cosmic-shell .admin-reference-contact-body {
+  border-color: var(--line);
+  background: rgba(5, 7, 10, .4);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+}
 .cosmic-shell .admin-reference-contact-body > span { color: #ff746c; }
 .cosmic-shell .admin-reference-contact-body p { color: #dfe7e0; }
 .cosmic-shell .admin-reference-donut-center strong,
@@ -831,7 +928,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .cosmic-shell .gallery-page .gallery-copy p { color: #aab4ad; }
 .cosmic-shell .gallery-page .gallery-photo {
   border-color: rgba(223, 231, 224, .15);
-  background: #0a0e12;
+  background: var(--glass-card-surface);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
 }
 .cosmic-shell .gallery-page .gallery-photo span { color: #aab4ad; }
 .cosmic-shell .gallery-page .gallery-photo:hover,
@@ -845,11 +945,46 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .cosmic-shell .lightbox-backdrop { background: rgba(2, 4, 6, .96); }
 
 .cosmic-shell .utility-page { color: var(--white); }
-.cosmic-shell .utility-card { border-color: var(--line); background: #0a0e12; color: var(--white); }
+.cosmic-shell .utility-card {
+  border-color: var(--line);
+  background: var(--glass-card-surface);
+  color: var(--white);
+  -webkit-backdrop-filter: blur(var(--glass-card-blur));
+  backdrop-filter: blur(var(--glass-card-blur));
+  box-shadow: var(--glass-card-shadow);
+}
 .cosmic-shell .utility-error { border-color: rgba(255, 90, 60, .42); background: rgba(224, 35, 28, .12); color: #ffb1ac; }
 .cosmic-shell .server-toast { border-color: var(--line); background: #0a0e12; color: var(--white); }
 .cosmic-shell .server-toast button { border-color: rgba(223, 231, 224, .2); color: #ff746c; }
 .cosmic-shell .route-skeleton { background: var(--hero-red); }
+
+.cosmic-shell :is(.home-domain-card, .home-sponsor-card, .home-cta-panel) {
+  border-color: rgba(223, 231, 224, .16);
+}
+.cosmic-shell .home-domain-content {
+  border-top: 1px solid rgba(223, 231, 224, .14);
+  background: linear-gradient(145deg, rgba(5, 7, 10, .72), rgba(5, 7, 10, .48));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.cosmic-shell .home-domain-card::after {
+  background:
+    linear-gradient(180deg, rgba(4, 7, 10, .08) 8%, rgba(4, 7, 10, .16) 34%, rgba(4, 7, 10, .56) 100%),
+    linear-gradient(135deg, rgba(224, 35, 28, .08), transparent 68%);
+}
+.cosmic-shell .home-domain-card.tone-purple::after { background-image: linear-gradient(180deg, rgba(4, 7, 10, .08) 8%, rgba(4, 7, 10, .16) 34%, rgba(4, 7, 10, .56) 100%), linear-gradient(135deg, rgba(113, 42, 226, .17), transparent 68%); }
+.cosmic-shell .home-domain-card.tone-blue::after { background-image: linear-gradient(180deg, rgba(4, 7, 10, .08) 8%, rgba(4, 7, 10, .16) 34%, rgba(4, 7, 10, .56) 100%), linear-gradient(135deg, rgba(37, 99, 235, .17), transparent 68%); }
+.cosmic-shell .home-domain-card.tone-green::after { background-image: linear-gradient(180deg, rgba(4, 7, 10, .08) 8%, rgba(4, 7, 10, .16) 34%, rgba(4, 7, 10, .56) 100%), linear-gradient(135deg, rgba(0, 98, 67, .2), transparent 68%); }
+.cosmic-shell .home-domain-card.tone-orange::after { background-image: linear-gradient(180deg, rgba(4, 7, 10, .08) 8%, rgba(4, 7, 10, .16) 34%, rgba(4, 7, 10, .56) 100%), linear-gradient(135deg, rgba(167, 58, 0, .18), transparent 68%); }
+.cosmic-shell .home-domain-card.tone-coral::after { background-image: linear-gradient(180deg, rgba(4, 7, 10, .08) 8%, rgba(4, 7, 10, .16) 34%, rgba(4, 7, 10, .56) 100%), linear-gradient(135deg, rgba(224, 35, 28, .16), transparent 68%); }
+.cosmic-shell :is(.home-info-card, .home-reason-card, .home-domain-card, .home-event-detail, .home-event-fact-card, .home-prize-inner, .home-prize-value, .home-prize-consolation, .home-sponsor-card, .home-cta-panel, .about-community-card, .about-purpose-card, .about-overview-card, .about-overview-feature, .about-official-document-card, .sponsors-title-card, .sponsors-powered-card, .sponsors-tier-slot, .sponsors-community-slot, .sponsors-cta-card, .team-reference-card, .team-reference-profile, .contact-detail-card, .contact-form-card, .registration-progress, .registration-reference-card, .registration-success-card, .registration-member-card, .registration-fee-panel, .registration-review-grid, .registration-success-summary, .registration-confirmation, .registration-qr-panel, .admin-reference-auth-card, .admin-reference-panel, .admin-reference-session, .admin-reference-drawer, .admin-reference-stat, .admin-reference-contact-body, .gallery-photo, .utility-card) {
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.cosmic-shell :is(.home-info-card, .home-reason-card, .home-event-detail, .home-event-fact-card, .home-prize-inner, .home-prize-consolation, .home-sponsor-card, .home-cta-panel, .about-community-card, .about-purpose-card, .about-overview-card, .about-overview-feature, .about-official-document-card, .sponsors-title-card, .sponsors-powered-card, .sponsors-tier-slot, .sponsors-community-slot, .sponsors-cta-card, .team-reference-card, .team-reference-profile, .contact-detail-card, .contact-form-card, .registration-progress, .registration-reference-card, .registration-success-card, .registration-member-card, .registration-fee-panel, .registration-review-grid, .registration-confirmation, .registration-qr-panel, .admin-reference-auth-card, .admin-reference-panel, .admin-reference-session, .admin-reference-drawer, .admin-reference-stat, .admin-reference-contact-body, .gallery-photo, .utility-card):hover {
+  transform: translateY(-3px);
+  border-color: rgba(224, 35, 28, .38);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(223, 231, 224, .08);
+}
 
 @media (max-width: 767px) {
   .reference-hero-grid {
