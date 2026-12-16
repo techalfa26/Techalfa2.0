@@ -94,7 +94,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: #78837c;
 }
 .footer-brand { color: var(--white); }
-.cosmic-footer-sponsors a { border-color: var(--line); }
 .cosmic-footer > a:last-child { color: #aab4ad; }
 .cosmic-footer > a:last-child:hover { color: var(--hero-red); }
 
@@ -300,6 +299,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .home-prize-value strong { color: #ff5a3c; }
 .home-prize-copy h2 { color: var(--white); }
 .home-prize-copy p { color: #aab4ad; }
+.home-prize-consolation { border-color: rgba(201, 162, 74, .28); background: rgba(17, 22, 25, .72); }
+.home-prize-consolation > svg { color: #d9bd7d; }
+.home-prize-consolation p { color: #dfe7e0; }
 .home-prize-value { border-color: rgba(201, 162, 74, .42); background: rgba(10, 14, 18, .72); }
 .home-prize-overline { color: #d9bd7d; }
 .home-prize-decoration span { border-color: rgba(224, 35, 28, .16); }
@@ -397,6 +399,95 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   background: linear-gradient(145deg, #111619, #0a0e12);
   color: var(--white);
   box-shadow: 0 12px 34px rgba(0, 0, 0, .16);
+}
+.cosmic-shell .about-reference-page .about-purpose-card.tone-blue {
+  border-color: rgba(92, 151, 255, .34);
+  background: linear-gradient(145deg, #102033, #0a0e12);
+}
+.cosmic-shell .about-reference-page .about-purpose-card.tone-purple {
+  border-color: rgba(183, 132, 255, .32);
+  background: linear-gradient(145deg, #1a1225, #0a0e12);
+}
+.cosmic-shell .about-reference-page .about-purpose-card.tone-blue .about-icon-box {
+  border-color: rgba(92, 151, 255, .4);
+  background: rgba(37, 99, 235, .2);
+  color: #9dbbff;
+}
+.cosmic-shell .about-reference-page .about-purpose-card.tone-purple .about-icon-box {
+  border-color: rgba(183, 132, 255, .38);
+  background: rgba(113, 42, 226, .2);
+  color: #c6a4ff;
+}
+.cosmic-shell .about-reference-page .about-values-grid .about-community-card.tone-coral {
+  border-color: rgba(255, 116, 108, .32);
+  background: linear-gradient(145deg, #211113, #0b0f12);
+}
+.cosmic-shell .about-reference-page .about-values-grid .about-community-card.tone-green {
+  border-color: rgba(89, 190, 141, .32);
+  background: linear-gradient(145deg, #10201a, #0b0f12);
+}
+.cosmic-shell .about-reference-page .about-values-grid .about-community-card.tone-orange {
+  border-color: rgba(219, 148, 97, .32);
+  background: linear-gradient(145deg, #21170f, #0b0f12);
+}
+.cosmic-shell .about-reference-page .about-values-grid .tone-coral .about-icon-box {
+  border-color: rgba(255, 116, 108, .38);
+  background: rgba(224, 35, 28, .14);
+  color: #ff938b;
+}
+.cosmic-shell .about-reference-page .about-values-grid .tone-green .about-icon-box {
+  border-color: rgba(89, 190, 141, .38);
+  background: rgba(0, 98, 67, .2);
+  color: #86d8b0;
+}
+.cosmic-shell .about-reference-page .about-values-grid .tone-orange .about-icon-box {
+  border-color: rgba(219, 148, 97, .38);
+  background: rgba(167, 58, 0, .18);
+  color: #e6a976;
+}
+.cosmic-shell .about-reference-page .about-overview-card.tone-green {
+  border-color: rgba(89, 190, 141, .3);
+  background: linear-gradient(145deg, #10201a, #0a0e12);
+}
+.cosmic-shell .about-reference-page .about-overview-card.tone-orange {
+  border-color: rgba(219, 148, 97, .3);
+  background: linear-gradient(145deg, #21170f, #0a0e12);
+}
+.cosmic-shell .about-reference-page .about-overview-card.tone-coral {
+  border-color: rgba(255, 116, 108, .3);
+  background: linear-gradient(145deg, #211113, #0a0e12);
+}
+.cosmic-shell .about-reference-page .about-overview-card.tone-neutral {
+  border-color: rgba(92, 151, 255, .3);
+  background: linear-gradient(145deg, #102033, #0a0e12);
+}
+.cosmic-shell .about-reference-page .about-overview-card.tone-green .about-icon-box {
+  border-color: rgba(89, 190, 141, .38);
+  background: rgba(0, 98, 67, .2);
+  color: #86d8b0;
+}
+.cosmic-shell .about-reference-page .about-overview-card.tone-orange .about-icon-box {
+  border-color: rgba(219, 148, 97, .38);
+  background: rgba(167, 58, 0, .18);
+  color: #e6a976;
+}
+.cosmic-shell .about-reference-page .about-overview-card.tone-coral .about-icon-box {
+  border-color: rgba(255, 116, 108, .38);
+  background: rgba(224, 35, 28, .14);
+  color: #ff938b;
+}
+.cosmic-shell .about-reference-page .about-overview-card.tone-neutral .about-icon-box {
+  border-color: rgba(92, 151, 255, .38);
+  background: rgba(37, 99, 235, .2);
+  color: #9dbbff;
+}
+.cosmic-shell .about-reference-page .about-official-document-card.tone-blue {
+  border-color: rgba(92, 151, 255, .34);
+  background: linear-gradient(145deg, #102033, #0a0e12);
+}
+.cosmic-shell .about-reference-page .about-official-document-card.tone-purple {
+  border-color: rgba(183, 132, 255, .32);
+  background: linear-gradient(145deg, #1a1225, #0a0e12);
 }
 .cosmic-shell .about-reference-page :is(.about-community-intro h2, .about-section-heading h2, .about-overview-heading h2) { color: var(--white); }
 .cosmic-shell .about-reference-page :is(.about-community-intro p, .about-section-heading > p, .about-overview-heading > p, .about-card-copy p) { color: #aab4ad; }
@@ -705,7 +796,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .cosmic-shell .admin-reference-empty-chart,
 .cosmic-shell .admin-reference-dashboard-foot,
 .cosmic-shell .admin-reference-activity-item small,
-.cosmic-shell .admin-reference-drawer dt { color: #aab4ad; }
+.cosmic-shell .admin-reference-drawer dt,
+.cosmic-shell .admin-reference-contact-toolbar > span { color: #aab4ad; }
+.cosmic-shell .admin-reference-drawer dd a { color: #ff746c; }
+.cosmic-shell .admin-reference-contact-body { border-color: var(--line); background: #05070a; }
+.cosmic-shell .admin-reference-contact-body > span { color: #ff746c; }
+.cosmic-shell .admin-reference-contact-body p { color: #dfe7e0; }
 .cosmic-shell .admin-reference-donut-center strong,
 .cosmic-shell .admin-reference-activity-item > span { color: var(--white); }
 .cosmic-shell .admin-reference-donut-track { stroke: rgba(223, 231, 224, .16); }
@@ -800,7 +896,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .home-domains,
 .home-event-info { background: linear-gradient(180deg, rgba(10, 14, 18, .8), rgba(7, 9, 12, .66)); }
 .cosmic-footer { background: rgba(5, 7, 10, .86); }
-.cosmic-shell :is(.about-reference-page, .sponsors-reference-page, .team-reference-page, .contact-reference-page, .registration-reference-page, .gallery-page, .admin-reference-page, .utility-page) {
+.cosmic-shell :is(.about-reference-page, .sponsors-reference-page, .team-reference-page, .contact-reference-page, .registration-reference-page, .gallery-page, .utility-page) {
   background: transparent;
 }
 .cosmic-shell :is(.about-ref-hero, .sponsors-ref-hero, .team-reference-hero, .contact-reference-hero, .registration-reference-hero) {
@@ -818,13 +914,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .cosmic-shell .registration-reference-page .registration-reference-main {
   background: linear-gradient(180deg, rgba(8, 11, 15, .78), rgba(5, 7, 10, .62));
 }
-.cosmic-shell .admin-reference-auth {
-  background: linear-gradient(180deg, rgba(5, 7, 10, .72), rgba(5, 7, 10, .86));
-}
-.cosmic-shell .admin-reference-page .admin-reference-hero {
-  background: linear-gradient(90deg, rgba(5, 7, 10, .82), rgba(5, 7, 10, .5));
-}
-
 .cosmic-shell .page-main .kage-reveal {
   opacity: 0;
   transform: translate3d(0, 26px, 0);

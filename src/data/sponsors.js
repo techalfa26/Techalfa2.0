@@ -27,6 +27,6 @@ export const sponsorsPageContent = {
   announcementDescription: 'Code For Simples Community and Wide Softech Pvt. Ltd.',
   exploreLabel: 'EXPLORE TECHALFA 2.0',
   contactLabel: 'CONTACT THE ORGANISERS',
-  contactEmail: 'lekhtembhare@gmail.com',
+  contactEmail: 'techalfa2026@gmail.com',
   contactSubject: 'TechAlfa 2.0 sponsorship inquiry',
 }

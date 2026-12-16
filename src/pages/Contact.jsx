@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { LoaderCircle, Mail, MapPin, Phone, Send, Zap } from 'lucide-react'
-import { FEST_NAME, HACKATHON_DURATION_LABEL, ORGANIZER_SHORT, VENUE_DISPLAY } from '../config/event'
+import { DATES, FEST_NAME, HACKATHON_DURATION_LABEL, ORGANIZER_SHORT, VENUE_DISPLAY } from '../config/event'
 import { api } from '../utils/api'
 import './ContactReference.css'
 
-const coordinatorPhone = '8766787283'
-const coordinatorEmail = 'lekhtembhare@gmail.com'
+const contactNumbers = ['8830079798', '8766787283']
+const contactEmail = 'techalfa2026@gmail.com'
 
 export default function Contact() {
   const [status, setStatus] = useState('')
@@ -20,8 +20,8 @@ export default function Contact() {
       await api.post('/api/contact', values, { retryAction: () => sendMessage(values) })
       setStatus('Message sent successfully.')
       setStatusTone('success')
-    } catch {
-      setStatus('Unable to send. Please try again.')
+    } catch (error) {
+      setStatus(error.message || 'Unable to send. Please try again.')
       setStatusTone('error')
     } finally {
       setLoading(false)
@@ -69,7 +69,7 @@ export default function Contact() {
               <span className="contact-detail-icon"><Mail aria-hidden="true" /></span>
               <div>
                 <span className="contact-detail-label">EMAIL</span>
-                <a className="contact-detail-value" href={`mailto:${coordinatorEmail}`}>{coordinatorEmail}</a>
+                <a className="contact-detail-value" href={`mailto:${contactEmail}`}>{contactEmail}</a>
                 <p>General inquiries &amp; team support.</p>
               </div>
             </article>
@@ -77,7 +77,9 @@ export default function Contact() {
               <span className="contact-detail-icon"><Phone aria-hidden="true" /></span>
               <div>
                 <span className="contact-detail-label">PHONE</span>
-                <a className="contact-detail-value" href={`tel:+91${coordinatorPhone}`}>+91 {coordinatorPhone}</a>
+                {contactNumbers.map(number => (
+                  <a className="contact-detail-value" href={`tel:+91${number}`} key={number}>+91 {number}</a>
+                ))}
                 <p>Direct organizer desk for urgent event queries.</p>
               </div>
             </article>
@@ -86,7 +88,7 @@ export default function Contact() {
               <div>
                 <span className="contact-detail-label">LOCATION</span>
                 <span className="contact-detail-value">{VENUE_DISPLAY}</span>
-                <p>{FEST_NAME} — {HACKATHON_DURATION_LABEL} National Hackathon</p>
+                <p>{DATES} · {FEST_NAME} — {HACKATHON_DURATION_LABEL} National Hackathon</p>
               </div>
             </article>
           </div>

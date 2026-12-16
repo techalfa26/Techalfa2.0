@@ -226,6 +226,8 @@
 .admin-reference-toolbar input::placeholder { color: #64748b; opacity: 1; }
 .admin-reference-toolbar input:focus,
 .admin-reference-toolbar select:focus { border-color: #004ac6; outline: 0; background: #fff; box-shadow: 0 0 0 1px #004ac6; }
+.admin-reference-contact-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-reference-contact-toolbar > span { color: #64748b; font: 400 12px/18px 'Geist', 'Montserrat', sans-serif; }
 
 .admin-reference-button {
   display: inline-flex;
@@ -330,6 +332,10 @@
 .admin-reference-drawer dl > div { min-width: 0; padding: 12px 0; border-bottom: 1px solid #e2e8f0; overflow-wrap: anywhere; }
 .admin-reference-drawer dt { color: #64748b; font: 500 11px/16px 'Geist', 'Montserrat', sans-serif; text-transform: uppercase; }
 .admin-reference-drawer dd { margin: 5px 0 0; color: #0b1c30; font: 400 14px/21px 'Geist', 'Montserrat', sans-serif; }
+.admin-reference-drawer dd a { color: #004ac6; overflow-wrap: anywhere; }
+.admin-reference-contact-body { padding: 18px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+.admin-reference-contact-body > span { color: #004ac6; font: 500 11px/16px 'Geist', 'Montserrat', sans-serif; letter-spacing: .06em; }
+.admin-reference-contact-body p { margin: 8px 0 0; color: #0b1c30; font: 400 14px/22px 'Geist', 'Montserrat', sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
 .admin-reference-drawer-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .admin-reference-page a:focus-visible,
@@ -410,6 +416,8 @@
   .admin-reference-drawer { padding: 22px 18px; }
   .admin-reference-drawer dl { grid-template-columns: minmax(0, 1fr); }
   .admin-reference-drawer-actions .admin-reference-button { flex: 1 1 100%; }
+  .admin-reference-contact-toolbar { align-items: stretch; flex-direction: column; }
+  .admin-reference-contact-toolbar .admin-reference-button { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

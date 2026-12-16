@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   LoaderCircle,
   LogOut,
+  Mail,
   MapPin,
   Menu,
   RefreshCw,
@@ -24,7 +25,8 @@ import {
   X,
 } from 'lucide-react'
 import { auth, database, isAuthorizedAdmin } from '../firebase'
-import { EDITION, FEST_NAME, HACKATHON_DURATION_LABEL, HACKATHON_FEE, VENUE_DISPLAY } from '../config/event'
+import { DATES, EDITION, FEST_NAME, HACKATHON_DURATION_LABEL, HACKATHON_FEE, VENUE_DISPLAY } from '../config/event'
+import { api } from '../utils/api'
 import './AdminReference.css'
 
 const labels = { pending: 'Pending Verification', verified: 'Verified', rejected: 'Rejected' }
@@ -36,6 +38,7 @@ const paymentStates = [
 const sidebarItems = [
   { label: 'Dashboard', href: '#dashboard-top', icon: LayoutDashboard },
   { label: 'Registrations', href: '#registrations', icon: ClipboardList },
+  { label: 'Contact Messages', href: '#contact-messages', icon: Mail },
   { label: 'Team Details', href: '#team-details', icon: UsersRound },
   { label: 'Payment Status', href: '#payment-status', icon: CreditCard },
   { label: 'Admin Session', href: '#admin-session', icon: UserRound },
@@ -57,6 +60,13 @@ function getSummary(registration) {
 function formatDate(value, options = { day: '2-digit', month: 'short', year: 'numeric' }) {
   const date = new Date(value)
   return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString('en-IN', options)
+}
+
+function formatDateTime(value) {
+  const date = new Date(value)
+  return Number.isNaN(date.getTime())
+    ? '—'
+    : date.toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })
 }
 
 function RegistrationDonut({ summary }) {
@@ -105,8 +115,12 @@ export default function Admin() {
   const [status, setStatus] = useState('')
   const [search, setSearch] = useState('')
   const [allRows, setAllRows] = useState([])
+  const [contactMessages, setContactMessages] = useState([])
+  const [contactsLoading, setContactsLoading] = useState(false)
+  const [contactsError, setContactsError] = useState('')
   const [page, setPage] = useState(1)
   const [selected, setSelected] = useState(null)
+  const [selectedContact, setSelectedContact] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -132,6 +146,25 @@ export default function Admin() {
     }
   }, [])
 
+  const loadContactMessages = useCallback(async () => {
+    setContactsLoading(true)
+    setContactsError('')
+    try {
+      const user = auth.currentUser
+      if (!user) throw new Error('Your admin session has ended. Please sign in again.')
+      const idToken = await user.getIdToken()
+      const result = await api.get('/api/contact/admin', {
+        headers:{ Authorization:`Bearer ${idToken}` },
+      })
+      if (!Array.isArray(result.messages)) throw new Error('The contact message response was invalid.')
+      setContactMessages(result.messages)
+    } catch (requestError) {
+      setContactsError(requestError.message || 'Unable to load contact messages.')
+    } finally {
+      setContactsLoading(false)
+    }
+  }, [])
+
   useEffect(() => {
     let active = true
     let unsubscribeRegistrations
@@ -147,6 +180,7 @@ export default function Admin() {
         }
         if (!active) return
         setAuthorized(true)
+        void loadContactMessages()
         unsubscribeRegistrations = onValue(ref(database, 'registrations'), snapshot => {
           const records = Object.values(snapshot.val() || {})
           records.sort((a, b) => Number(b.createdAt) - Number(a.createdAt))
@@ -168,10 +202,10 @@ export default function Admin() {
       unsubscribeAuth()
       unsubscribeRegistrations?.()
     }
-  }, [navigate])
+  }, [loadContactMessages, navigate])
 
   useEffect(() => {
-    if (!selected) return undefined
+    if (!selected && !selectedContact) return undefined
     const previousFocus = document.activeElement
     const drawer = document.querySelector('.admin-reference-drawer')
     const focusable = drawer?.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled])') || []
@@ -179,6 +213,7 @@ export default function Admin() {
     const onKeyDown = event => {
       if (event.key === 'Escape') {
         setSelected(null)
+        setSelectedContact(null)
         return
       }
       if (event.key !== 'Tab' || !focusable.length) return
@@ -197,7 +232,7 @@ export default function Admin() {
       document.removeEventListener('keydown', onKeyDown)
       previousFocus?.focus?.()
     }
-  }, [selected])
+  }, [selected, selectedContact])
 
   const updateStatus = async (registration, statusValue) => {
     try {
@@ -328,7 +363,7 @@ export default function Admin() {
         <div className="admin-reference-event-status">
           <span>Event Status</span>
           <strong>{HACKATHON_DURATION_LABEL} National Hackathon</strong>
-          <small>{VENUE_DISPLAY}</small>
+          <small>{DATES} · {VENUE_DISPLAY}</small>
         </div>
       </aside>
 
@@ -365,7 +400,7 @@ export default function Admin() {
             <div>
               <span className="admin-reference-badge"><ShieldCheck aria-hidden="true" />Admin Portal · {EDITION}</span>
               <h1>Admin Dashboard</h1>
-              <p>Monitor live team registrations, payment verification, and event records for {FEST_NAME}.</p>
+              <p>Monitor registrations, payment verification, contact messages, and event records for {FEST_NAME}.</p>
             </div>
             <div className="admin-reference-hero-actions">
               <button className="admin-reference-button button-secondary" type="button" onClick={load} disabled={loading}>
@@ -468,6 +503,48 @@ export default function Admin() {
             </div>
           </section>
 
+          <section className="admin-reference-panel admin-reference-contact-panel" id="contact-messages">
+            <header className="admin-reference-panel-heading">
+              <div className="admin-reference-heading-icon tone-purple"><Mail aria-hidden="true" /></div>
+              <div>
+                <h2>Contact Messages</h2>
+                <p>Private messages submitted through the public contact form.</p>
+              </div>
+              <span className="admin-reference-count-badge">{contactMessages.length.toLocaleString('en-IN')} Messages</span>
+            </header>
+            <div className="admin-reference-contact-toolbar">
+              <span>Submissions are visible only to authorized administrators.</span>
+              <button className="admin-reference-button button-secondary" type="button" onClick={loadContactMessages} disabled={contactsLoading}>
+                {contactsLoading ? <LoaderCircle className="admin-reference-spinner" aria-hidden="true" /> : <RefreshCw aria-hidden="true" />}
+                Refresh Messages
+              </button>
+            </div>
+            {contactsError && <p className="admin-reference-error" role="alert">{contactsError}</p>}
+            <div className="admin-reference-table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Name</th><th>Email</th><th>Phone</th><th>Subject</th><th>Submitted</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                  {contactsLoading && <tr><td className="admin-reference-table-message" colSpan="6">Loading contact messages…</td></tr>}
+                  {!contactsLoading && !contactsError && !contactMessages.length && <tr><td className="admin-reference-table-message" colSpan="6">No contact messages have been submitted.</td></tr>}
+                  {!contactsLoading && contactMessages.map(contact => (
+                    <tr key={contact.id}>
+                      <td>{contact.name}</td>
+                      <td>{contact.email}</td>
+                      <td>{contact.phone || '—'}</td>
+                      <td>{contact.subject}</td>
+                      <td>{formatDateTime(contact.createdAt)}</td>
+                      <td className="admin-reference-row-actions">
+                        <button type="button" onClick={() => setSelectedContact(contact)}>View message</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
           <div className="admin-reference-bottom-grid">
             <section className="admin-reference-panel admin-reference-chart-panel" id="payment-status">
               <header className="admin-reference-panel-heading">
@@ -524,39 +601,67 @@ export default function Admin() {
         </div>
       </div>
 
-      {selected && (
-        <div className="admin-reference-drawer-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) closeRegistrationDetails() }}>
-          <aside className="admin-reference-drawer" role="dialog" aria-modal="true" aria-labelledby="admin-registration-details-title">
-            <header>
-              <div><span>REGISTRATION DETAILS</span><h2 id="admin-registration-details-title">{selected.registrationId}</h2></div>
-              <button type="button" aria-label="Close details" onClick={closeRegistrationDetails}><X aria-hidden="true" /></button>
-            </header>
-            <dl>
-              {Object.entries(selected)
-                .filter(([field, value]) => !['_id', '__v', 'versionKey'].includes(field) && typeof value !== 'object' && value !== undefined)
-                .map(([field, value]) => (
-                  <div key={field}>
-                    <dt>{field === 'transactionId' ? 'UTR Number' : field.replace(/[A-Z]/g, letter => ` ${letter}`).replace(/^./, letter => letter.toUpperCase())}</dt>
-                    <dd>{field === 'createdAt'
-                      ? new Date(value).toLocaleString('en-IN')
-                      : field === 'paymentStatus' ? labels[value] || String(value) : String(value)}</dd>
+      {(selected || selectedContact) && (
+        <div
+          className="admin-reference-drawer-backdrop"
+          role="presentation"
+          onMouseDown={event => {
+            if (event.target === event.currentTarget) {
+              setSelected(null)
+              setSelectedContact(null)
+            }
+          }}
+        >
+          {selected ? (
+            <aside className="admin-reference-drawer" role="dialog" aria-modal="true" aria-labelledby="admin-registration-details-title">
+              <header>
+                <div><span>REGISTRATION DETAILS</span><h2 id="admin-registration-details-title">{selected.registrationId}</h2></div>
+                <button type="button" aria-label="Close details" onClick={closeRegistrationDetails}><X aria-hidden="true" /></button>
+              </header>
+              <dl>
+                {Object.entries(selected)
+                  .filter(([field, value]) => !['_id', '__v', 'versionKey'].includes(field) && typeof value !== 'object' && value !== undefined)
+                  .map(([field, value]) => (
+                    <div key={field}>
+                      <dt>{field === 'transactionId' ? 'UTR Number' : field.replace(/[A-Z]/g, letter => ` ${letter}`).replace(/^./, letter => letter.toUpperCase())}</dt>
+                      <dd>{field === 'createdAt'
+                        ? new Date(value).toLocaleString('en-IN')
+                        : field === 'paymentStatus' ? labels[value] || String(value) : String(value)}</dd>
+                    </div>
+                  ))}
+                {selected.leader && Object.entries(selected.leader).map(([field, value]) => (
+                  <div key={`leader-${field}`}><dt>Leader {field}</dt><dd>{String(value || '—')}</dd></div>
+                ))}
+                {selected.members?.map((member, index) => (
+                  <div key={`member-${index}`}>
+                    <dt>Member {index + 2}</dt>
+                    <dd>{[member.name, member.email, member.phone, member.branch, member.year].filter(Boolean).join(' · ') || '—'}</dd>
                   </div>
                 ))}
-              {selected.leader && Object.entries(selected.leader).map(([field, value]) => (
-                <div key={`leader-${field}`}><dt>Leader {field}</dt><dd>{String(value || '—')}</dd></div>
-              ))}
-              {selected.members?.map((member, index) => (
-                <div key={`member-${index}`}>
-                  <dt>Member {index + 2}</dt>
-                  <dd>{[member.name, member.email, member.phone, member.branch, member.year].filter(Boolean).join(' · ') || '—'}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="admin-reference-drawer-actions">
-              <button className="admin-reference-button button-success" type="button" onClick={() => updateStatus(selected, 'verified')}>Verify Payment</button>
-              <button className="admin-reference-button button-danger" type="button" onClick={() => updateStatus(selected, 'rejected')}>Reject Payment</button>
-            </div>
-          </aside>
+              </dl>
+              <div className="admin-reference-drawer-actions">
+                <button className="admin-reference-button button-success" type="button" onClick={() => updateStatus(selected, 'verified')}>Verify Payment</button>
+                <button className="admin-reference-button button-danger" type="button" onClick={() => updateStatus(selected, 'rejected')}>Reject Payment</button>
+              </div>
+            </aside>
+          ) : (
+            <aside className="admin-reference-drawer" role="dialog" aria-modal="true" aria-labelledby="admin-contact-details-title">
+              <header>
+                <div><span>CONTACT MESSAGE</span><h2 id="admin-contact-details-title">{selectedContact.subject}</h2></div>
+                <button type="button" aria-label="Close message" onClick={() => setSelectedContact(null)}><X aria-hidden="true" /></button>
+              </header>
+              <dl>
+                <div><dt>Name</dt><dd>{selectedContact.name}</dd></div>
+                <div><dt>Email</dt><dd><a href={`mailto:${selectedContact.email}`}>{selectedContact.email}</a></dd></div>
+                {selectedContact.phone && <div><dt>Phone</dt><dd><a href={`tel:${selectedContact.phone}`}>{selectedContact.phone}</a></dd></div>}
+                <div><dt>Submitted</dt><dd>{formatDateTime(selectedContact.createdAt)}</dd></div>
+              </dl>
+              <div className="admin-reference-contact-body">
+                <span>MESSAGE</span>
+                <p>{selectedContact.message}</p>
+              </div>
+            </aside>
+          )}
         </div>
       )}
     </div>

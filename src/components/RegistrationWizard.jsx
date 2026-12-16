@@ -430,7 +430,7 @@ export default function RegistrationWizard() {
                       'Basic information about your team and institution.',
                       'Primary point of contact for all hackathon updates.',
                       'Add details for each additional member based on your selected team size.',
-                      'Enter your payment reference and upload the transaction confirmation.',
+                      'Enter your payment reference. The organizers will verify your payment.',
                       'Review your registration summary and confirm your submission.',
                     ][step - 1]}</p>
                   </div>

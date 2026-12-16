@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { EVENT_YEAR, FEST_NAME, ORGANIZER_SHORT, VENUE, VENUE_LABEL } from '../config/event'
-import { sponsors } from '../data/sponsors'
 import { API_UNAVAILABLE_EVENT } from '../utils/api'
 import Navbar from './Navbar'
 import KageScene from './KageScene'
@@ -79,21 +78,6 @@ export default function Layout({ children }) {
           <span>TECHALFA <b>2.0</b></span>
         </NavLink>
         <span>© {EVENT_YEAR} {FEST_NAME} · {VENUE_LABEL} {VENUE} · Organized by {ORGANIZER_SHORT}</span>
-        <div className="cosmic-footer-sponsors" aria-label="Sponsors and partners">
-          {sponsors.map(sponsor => (
-            <a
-              key={sponsor.name}
-              className={`footer-sponsor-${sponsor.tier}`}
-              href={sponsor.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${sponsor.name} website`}
-            >
-              <img src={sponsor.logo} alt={`${sponsor.name} logo`} loading="lazy" decoding="async" />
-            </a>
-          ))}
-        </div>
-        {pathname==='/team'&&<NavLink to="/admin" style={{color:'#59645d',fontSize:'.68rem',flex:'0 0 auto'}}>Admin</NavLink>}
         <NavLink to="/rulebook">Hackathon Rulebook</NavLink>
         <NavLink to="/terms">Terms &amp; Conditions</NavLink>
       </footer>

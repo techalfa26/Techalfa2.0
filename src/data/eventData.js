@@ -1,3 +1,5 @@
+import { DATES, VENUE } from '../config/event'
+
 export const domains = [
   { title: 'Artificial Intelligence & Machine Learning', short: 'Build intelligent systems that learn, reason, and create impact.', icon: 'BrainCircuit', detail: 'Explore responsible AI, prediction, computer vision, NLP, and generative systems through practical problem-solving.' },
   { title: 'Web Development', short: 'Create fast, accessible, and memorable digital experiences.', icon: 'Globe2', detail: 'Design modern web applications with strong architecture, thoughtful interfaces, and real-world utility.' },
@@ -13,7 +15,7 @@ export const faqItems = [
   ['Can I participate individually?', 'Registration is for teams of 2–4 members.'],
   ['What is the maximum team size?', 'Teams may include up to 4 members.'],
   ['How do I register?', 'Use any Register Now button and complete the team registration form.'],
-  ['When will the event date and venue be announced?', 'The event date and venue will be revealed soon.'],
+  ['What are the event dates and venue?', `${DATES} at ${VENUE}.`],
   ['Will participants receive certificates?', 'Certificates and recognition are subject to organizer confirmation and are not guaranteed at this stage.'],
 ]
 

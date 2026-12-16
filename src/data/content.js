@@ -8,7 +8,7 @@ export const domains = [
 
 export const schedule = {
   day1:[
-    ['REVEAL SOON','TechAlfa 2.0 Hackathon Begins'],
+    ['30–31 JAN 2027','TechAlfa 2.0 Hackathon Begins'],
     ['24 HOURS','Problem Statements and Development'],
     ['BUILD PHASE','Mentor Checkpoints'],
     ['JUDGING','Prototype Evaluation'],

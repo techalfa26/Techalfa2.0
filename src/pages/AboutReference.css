@@ -336,6 +336,11 @@
   transition: transform 150ms cubic-bezier(.2, 0, 0, 1), box-shadow 150ms ease;
 }
 
+.about-purpose-card.tone-blue { border-color: #cbd6ff; background: linear-gradient(145deg, #e8edff, #f8f9ff); }
+.about-purpose-card.tone-purple { border-color: #decafa; background: linear-gradient(145deg, #f2eaff, #fcfaff); }
+.about-purpose-card.tone-blue:hover { border-color: #9eafff; }
+.about-purpose-card.tone-purple:hover { border-color: #c4a4f5; }
+
 .about-purpose-main { display: flex; flex-direction: column; gap: 16px; }
 .about-purpose-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .about-purpose-top .about-icon-box { width: 48px; height: 48px; border-radius: 12px; }
@@ -391,6 +396,13 @@
   border-radius: 16px;
   background: #fff;
 }
+
+.about-values-grid .tone-coral { border-color: #ffced2; background: linear-gradient(135deg, #fff0f0, #fffafa); }
+.about-values-grid .tone-green { border-color: #a7e8ca; background: linear-gradient(135deg, #e6faf0, #f8fdf9); }
+.about-values-grid .tone-orange { border-color: #ffd2be; background: linear-gradient(135deg, #ffede7, #fffaf7); }
+.about-values-grid .tone-coral:hover { border-color: #ed9ba5; }
+.about-values-grid .tone-green:hover { border-color: #73d1a5; }
+.about-values-grid .tone-orange:hover { border-color: #f0ad8e; }
 
 .about-values-grid .about-icon-box { width: 40px; height: 40px; border: 1px solid currentColor; }
 .about-values-grid .tone-coral .about-icon-box { background: #ffecec; color: #bc0b3b; }
@@ -469,6 +481,14 @@
 }
 
 .about-overview-card { min-height: 220px; padding: 24px; border-radius: 16px; }
+.about-overview-card.tone-green { border-color: #a7e8ca; background: linear-gradient(145deg, #e6faf0, #f8fdf9); }
+.about-overview-card.tone-orange { border-color: #ffd2be; background: linear-gradient(145deg, #ffede7, #fffaf7); }
+.about-overview-card.tone-coral { border-color: #ffced2; background: linear-gradient(145deg, #fff0f0, #fffafa); }
+.about-overview-card.tone-neutral { border-color: #dbe1ff; background: linear-gradient(145deg, #eef0ff, #fbfcff); }
+.about-overview-card.tone-green:hover { border-color: #73d1a5; }
+.about-overview-card.tone-orange:hover { border-color: #f0ad8e; }
+.about-overview-card.tone-coral:hover { border-color: #ed9ba5; }
+.about-overview-card.tone-neutral:hover { border-color: #9eafff; }
 .about-overview-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .about-overview-top > span { font: 500 12px/16px 'Geist', 'Montserrat', sans-serif; }
 .about-overview-card.tone-green .about-overview-top > span,
@@ -511,10 +531,14 @@
   transition: transform 150ms cubic-bezier(.2, 0, 0, 1), box-shadow 150ms ease;
 }
 
+.about-official-document-card.tone-blue { border-color: #cbd6ff; background: linear-gradient(145deg, #eef0ff, #fbfcff); }
+.about-official-document-card.tone-purple { border-color: #decafa; background: linear-gradient(145deg, #f2eaff, #fcfaff); }
 .about-official-document-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 18px rgba(11, 28, 48, .1);
 }
+.about-official-document-card.tone-blue:hover { border-color: #9eafff; }
+.about-official-document-card.tone-purple:hover { border-color: #c4a4f5; }
 
 .about-official-document-icon {
   display: grid;

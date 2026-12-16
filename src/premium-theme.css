@@ -296,11 +296,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .footer-brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; color: var(--white); font: 700 .8rem var(--display); }
 .footer-brand img { width: 30px; height: 30px; object-fit: contain; }
 .cosmic-footer > span { text-align: center; }
-.cosmic-footer-sponsors { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
-.cosmic-footer-sponsors a { display: grid; width: 88px; height: 68px; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-.cosmic-footer-sponsors img { display: block; width: auto; height: auto; max-width: 80px; max-height: 58px; object-fit: contain; }
-.cosmic-footer-sponsors .footer-sponsor-community img { max-width: 56px; max-height: 66px; }
-.cosmic-footer-sponsors .footer-sponsor-powered-by img { max-width: 80px; max-height: 50px; }
 .cosmic-footer > a:last-child { flex: 0 0 auto; color: #59645d; font-size: .68rem; }
 .cosmic-footer > a:last-child:hover { color: var(--hero-red); }
 .server-toast { border-color: var(--line); border-radius: 7px; background: white; color: var(--white); font-family: var(--body); box-shadow: 0 10px 35px rgba(32,37,34,.15); }
@@ -381,8 +376,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .glass-card { padding: 22px; }
   .cosmic-footer { align-items: flex-start; flex-direction: column; gap: 12px; padding: 22px 24px; }
   .cosmic-footer > span { text-align: left; }
-  .cosmic-footer-sponsors a { width: 82px; height: 66px; }
-  .cosmic-footer-sponsors img { max-width: 74px; }
 }
 @media (max-width: 420px) {
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 8px; }

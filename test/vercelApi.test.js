@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
+import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { after, before, test } from 'node:test'
 import handler from '../api/index.js'
 
+const vercelConfig = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'))
 let server
 let baseUrl
 
@@ -19,6 +21,19 @@ after(async () => {
     server.close()
     await once(server, 'close')
   }
+})
+
+test('Vercel keeps Express API rewrites ahead of a non-API SPA fallback', () => {
+  assert.deepEqual(vercelConfig.rewrites, [
+    {
+      source: '/api/:path((?!index(?:/|$)).*)',
+      destination: '/api/index?__vercel_api_path=/api/:path',
+    },
+    {
+      source: '/:path((?!api(?:/|$)).*)',
+      destination: '/index.html',
+    },
+  ])
 })
 
 test('Vercel API function forwards health and POST routes to the Express app', async () => {

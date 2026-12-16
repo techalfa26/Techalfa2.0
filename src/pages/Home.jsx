@@ -7,12 +7,12 @@ import {
   BarChart3,
   BrainCircuit,
   Building2,
+  CalendarDays,
   Clock3,
   Code2,
   Compass,
   Handshake,
   Lightbulb,
-  MapPin,
   Rocket,
   Smartphone,
   Sparkles,
@@ -22,7 +22,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { HACKATHON_DURATION_LABEL, HACKATHON_FEE, HACKATHON_TEAM_MAX, HACKATHON_TEAM_MIN, PRIZE_POOL, VENUE } from '../config/event'
+import { DATES, HACKATHON_DURATION_LABEL, HACKATHON_FEE, HACKATHON_TEAM_MAX, HACKATHON_TEAM_MIN, PRIZE_POOL, VENUE } from '../config/event'
 import { sponsors } from '../data/sponsors'
 import './HomeReference.css'
 
@@ -55,8 +55,8 @@ const eventFacts = [
   { label:'24-Hour Hackathon', description:'A full-day build sprint from concept to working solution.', icon:Clock3, tone:'blue' },
   { label:'National-Level Participation', description:'Student developers come together from across India.', icon:Compass, tone:'purple' },
   { label:`Team Size: ${HACKATHON_TEAM_MIN}–${HACKATHON_TEAM_MAX} Members`, description:'Build with a small team and combine your strengths.', icon:UsersRound, tone:'green' },
-  { label:`Prize Pool: ₹${PRIZE_POOL.toLocaleString('en-IN')}`, description:'Five awards across main and best-category prizes.', icon:Trophy, tone:'orange' },
-  { label:`Venue: ${VENUE}`, description:'Venue information will be shared by the organisers soon.', icon:MapPin, tone:'coral' },
+  { label:`Prize Pool: ₹${PRIZE_POOL.toLocaleString('en-IN')}`, description:'The top 3 project ideas also receive special consolation awards.', icon:Trophy, tone:'orange' },
+  { label:'Venue & Dates', description:`${DATES} · ${VENUE}`, icon:CalendarDays, tone:'coral' },
 ]
 
 const glanceDetails = [
@@ -66,14 +66,6 @@ const glanceDetails = [
   { label:'Innovation domains', value:'5 Focus Areas', description:'AI/ML, web, apps, analytics and open innovation.', icon:BrainCircuit },
   { label:'Evaluation', value:'2 Rounds', description:'A structured two-stage review of submitted projects.', icon:Award },
   { label:'Registration', value:`₹${HACKATHON_FEE.toLocaleString('en-IN')} per team`, description:'The official registration fee is charged per team.', icon:BadgeCheck },
-]
-
-const prizeAwards = [
-  { category:'Main Prize', place:'01', icon:Trophy, tone:'first' },
-  { category:'Main Prize', place:'02', icon:Trophy, tone:'second' },
-  { category:'Best Category Prize', place:'01', icon:Award, tone:'category' },
-  { category:'Best Category Prize', place:'02', icon:Award, tone:'category' },
-  { category:'Best Category Prize', place:'03', icon:Award, tone:'category' },
 ]
 
 function Reveal({ children, className = '', delay = 0 }) {
@@ -236,26 +228,18 @@ function Home() {
           <Reveal className="home-prize-copy">
             <span className="home-prize-eyebrow"><Trophy aria-hidden="true" /> A big idea deserves a big stage</span>
             <h2 id="home-prize-title">Build boldly.<br /><em>Be recognised.</em></h2>
-            <p>Two Main Prizes and three Best Category Prizes celebrate standout work. Award allocations and category titles will be announced by the organisers.</p>
+            <p>The main prize pool celebrates standout work from participating teams.</p>
           </Reveal>
           <Reveal className="home-prize-value" delay={.1}>
             <span className="home-prize-overline">TOTAL PRIZE POOL</span>
             <strong>₹{PRIZE_POOL.toLocaleString('en-IN')}</strong>
             <span className="home-prize-footnote"><Sparkles aria-hidden="true" /> For the hackathon</span>
           </Reveal>
+          <div className="home-prize-consolation">
+            <Sparkles aria-hidden="true" />
+            <p>Beyond the main prize pool, the top 3 project ideas will receive special consolation awards along with additional prizes. Award details will be announced.</p>
+          </div>
           <div className="home-prize-decoration" aria-hidden="true"><span /><span /><span /></div>
-        </div>
-        <div className="home-prize-awards">
-          {prizeAwards.map(({ category, place, icon:Icon, tone }, index) => (
-            <Reveal key={`${category}-${place}`} delay={index * .05}>
-              <article className={`home-prize-award home-prize-award-${tone}`}>
-                <span className="home-prize-award-icon"><Icon aria-hidden="true" /></span>
-                <span className="home-prize-award-place">AWARD {place}</span>
-                <h3>{category}</h3>
-                <p>Prize details to be announced</p>
-              </article>
-            </Reveal>
-          ))}
         </div>
       </section>
 

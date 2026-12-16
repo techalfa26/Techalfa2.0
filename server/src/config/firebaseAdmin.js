@@ -2,6 +2,7 @@ import { createPrivateKey } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { cert, getApps, initializeApp } from 'firebase-admin/app'
+import { getAuth } from 'firebase-admin/auth'
 import { getDatabase } from 'firebase-admin/database'
 
 const appName = 'techalfa-registration'
@@ -144,6 +145,41 @@ export function getFirebaseAdminDatabase() {
   if (registrationDatabase) return registrationDatabase
   registrationDatabase = getDatabase(getFirebaseAdminApp())
   return registrationDatabase
+}
+
+export async function verifyFirebaseAdminAccess(idToken) {
+  let decodedToken
+  try {
+    decodedToken = await getAuth(getFirebaseAdminApp()).verifyIdToken(idToken, true)
+  } catch (error) {
+    if ([
+      'auth/argument-error',
+      'auth/invalid-id-token',
+      'auth/id-token-expired',
+      'auth/id-token-revoked',
+      'auth/user-disabled',
+      'auth/user-not-found',
+    ].includes(error.code)) return false
+    if (error.statusCode) throw error
+    console.error('Firebase admin ID token verification failed:', error.code || error.message)
+    const unavailableError = new Error('Firebase admin access verification is unavailable.')
+    unavailableError.statusCode = 503
+    unavailableError.code = 'FIREBASE_ADMIN_AUTH_UNAVAILABLE'
+    unavailableError.publicMessage = 'Admin access verification is temporarily unavailable.'
+    throw unavailableError
+  }
+
+  try {
+    const snapshot = await getFirebaseAdminDatabase().ref(`admins/${decodedToken.uid}`).once('value')
+    return snapshot.val() === true
+  } catch (error) {
+    console.error('Firebase admin authorization lookup failed:', error.code || error.message)
+    const unavailableError = new Error('Firebase admin authorization lookup is unavailable.')
+    unavailableError.statusCode = 503
+    unavailableError.code = 'FIREBASE_ADMIN_AUTH_UNAVAILABLE'
+    unavailableError.publicMessage = 'Admin access verification is temporarily unavailable.'
+    throw unavailableError
+  }
 }
 
 export function getFirebaseAdminStatus() {

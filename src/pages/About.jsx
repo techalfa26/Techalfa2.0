@@ -19,7 +19,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { DOMAIN_COUNT, EDITION, HACKATHON_DURATION_LABEL, HACKATHON_TEAM_MAX, HACKATHON_TEAM_MIN, PRIZE_POOL, VENUE } from '../config/event'
+import { DATES, DOMAIN_COUNT, EDITION, HACKATHON_DURATION_LABEL, HACKATHON_TEAM_MAX, HACKATHON_TEAM_MIN, PRIZE_POOL, VENUE } from '../config/event'
 import { domains } from '../data/content'
 import './AboutReference.css'
 
@@ -251,7 +251,7 @@ export default function About({ openRegistration }) {
               <div className="about-feature-main">
                 <span className="about-feature-badge"><Rocket aria-hidden="true" />{HACKATHON_DURATION_LABEL.toUpperCase()} NATIONAL HACKATHON</span>
                 <h3>{'Think Beyond. Build Beyond.'}</h3>
-                <p>ENVISION is a 24-hour national hackathon where student teams collaborate across five domains to build real-world solutions. The total prize pool is ₹{PRIZE_POOL.toLocaleString('en-IN')}.</p>
+                <p>ENVISION is a 24-hour national hackathon where student teams collaborate across five domains to build real-world solutions. The event runs {DATES}; the total prize pool is ₹{PRIZE_POOL.toLocaleString('en-IN')}.</p>
               </div>
               <div className="about-feature-bottom">
                 <div className="about-feature-facts">
